@@ -1,0 +1,116 @@
+{
+  "best": {
+    "c": 0.6,
+    "w": 0.3,
+    "phi": 0.3
+  },
+  "model": {
+    "diffusion_depth": 2,
+    "alpha": 0.4,
+    "eigenpairs": 64,
+    "min_unique_listeners": 10,
+    "max_tracks": 3000,
+    "tuning": {
+      "c_grid": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "w_grid": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "phi_grid": [
+        0.3,
+        0.5,
+        0.7
+      ],
+      "selection_metric": "NDCG@10 on validation set"
+    }
+  },
+  "evaluation": {
+    "validation_users": 598,
+    "validation_target_pairs": 23799,
+    "test_users": 582,
+    "test_target_pairs": 16445,
+    "training_users": 897,
+    "training_items": 3000,
+    "training_unique_interactions": 324939
+  },
+  "metrics": [
+    {
+      "Method": "Popularity",
+      "NDCG@5": 0.0423103526,
+      "NDCG@10": 0.039600459,
+      "NDCG@20": 0.0366748965,
+      "MRR@5": 0.0833906071,
+      "MRR@10": 0.0917062128,
+      "MRR@20": 0.096677007,
+      "Evaluated Users": 582
+    },
+    {
+      "Method": "GSPRec",
+      "NDCG@5": 0.0800896689,
+      "NDCG@10": 0.0786358415,
+      "NDCG@20": 0.0835103672,
+      "MRR@5": 0.1432703322,
+      "MRR@10": 0.1561692031,
+      "MRR@20": 0.1646112167,
+      "Evaluated Users": 582
+    }
+  ],
+  "ablation_metrics": [
+    {
+      "Method": "GSPRec-NB (LP-only)",
+      "NDCG@5": 0.0799748269,
+      "NDCG@10": 0.078484722,
+      "NDCG@20": 0.0834771176,
+      "MRR@5": 0.1429839633,
+      "MRR@10": 0.1558903344,
+      "MRR@20": 0.1643368696,
+      "Evaluated Users": 582
+    },
+    {
+      "Method": "GSPRec-NL (BP-only)",
+      "NDCG@5": 0.064077669,
+      "NDCG@10": 0.06560255,
+      "NDCG@20": 0.0707412575,
+      "MRR@5": 0.1168098511,
+      "MRR@10": 0.1301825942,
+      "MRR@20": 0.138335293,
+      "Evaluated Users": 582
+    },
+    {
+      "Method": "GSPRec",
+      "NDCG@5": 0.0800896689,
+      "NDCG@10": 0.0786358415,
+      "NDCG@20": 0.0835103672,
+      "MRR@5": 0.1432703322,
+      "MRR@10": 0.1561692031,
+      "MRR@20": 0.1646112167,
+      "Evaluated Users": 582
+    },
+    {
+      "Method": "GSPRec-NS (tanpa S-tilde)",
+      "NDCG@5": 0.0802487915,
+      "NDCG@10": 0.0790589584,
+      "NDCG@20": 0.0834480033,
+      "MRR@5": 0.1429266896,
+      "MRR@10": 0.1570637648,
+      "MRR@20": 0.1653810272,
+      "Evaluated Users": 582
+    },
+    {
+      "Method": "GSPRec-SE (edge langsung, d=1)",
+      "NDCG@5": 0.0787074904,
+      "NDCG@10": 0.0779547402,
+      "NDCG@20": 0.0832838831,
+      "MRR@5": 0.1402061856,
+      "MRR@10": 0.1540787105,
+      "MRR@20": 0.1625074976,
+      "Evaluated Users": 582
+    }
+  ]
+}
