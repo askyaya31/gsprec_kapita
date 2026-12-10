@@ -120,6 +120,9 @@ input::placeholder{color:#9A8B7D}
 .param b,.param span{display:block}
 .param b{font:600 19px "Playfair Display",Georgia,serif;color:var(--caput)}
 .param span{font-size:11px;color:var(--muted)}
+/* Tambahan khusus untuk bagian evaluasi; gaya bagian lain tetap dipertahankan. */
+.eval-heading{margin:18px 0 6px;color:var(--coffee);font-size:14px}
+.eval-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:22px 16px 44px}.topbar{margin-bottom:34px}.detail-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.result-hero{padding:0}.result-hero .back-button{position:static;transform:none;margin-top:18px}}
 @media(max-width:480px){.wrap{padding-left:13px;padding-right:13px}.panel{padding:17px}.searchbar{flex-direction:column}.searchbar button{width:100%}.result-row{gap:9px}.result-art{width:46px;height:46px}.model-grid{grid-template-columns:1fr}.param{padding:10px 0}.param+.param{border-left:0;border-top:1px solid var(--line)}.hero h1{font-size:42px}}
@@ -163,6 +166,54 @@ input::placeholder{color:#9A8B7D}
   </main>
 
   <section class="panel info-panel" id="model-info"><details><summary>Informasi model</summary><p class="small">Parameter model dipilih melalui tuning pada validation set dan digunakan tetap saat aplikasi berjalan.</p><div class="model-grid"><div class="param"><b id="param-c">-</b><span>Band-pass center (c)</span></div><div class="param"><b id="param-w">-</b><span>Band-pass width (w)</span></div><div class="param"><b id="param-phi">-</b><span>Fusion weight (φ)</span></div></div><div class="small" id="model-meta">Memuat konfigurasi model...</div><div class="chart-wrap"><div class="chart-title">Respons Gaussian band-pass</div><div class="chart-sub">Respons filter terhadap eigenvalue ternormalisasi.</div><svg id="filter-chart" class="chart" viewBox="0 0 560 190" role="img" aria-label="Respons Gaussian band-pass terhadap eigenvalue ternormalisasi"></svg></div><div class="small" id="spectrum-range" style="margin-top:7px"></div></details></section>
+
+  <!-- Bagian baru: mengambil hasil evaluasi yang sudah tersimpan di config.json. -->
+  <section class="panel info-panel" id="evaluation-info">
+    <details>
+      <summary>Evaluasi performa model</summary>
+      <p class="small" id="evaluation-status">Memuat hasil evaluasi model...</p>
+
+      <div class="model-grid eval-kpis">
+        <div class="param">
+          <b id="metric-ndcg">-</b>
+          <span>NDCG@10 · GSPRec</span>
+        </div>
+        <div class="param">
+          <b id="metric-mrr">-</b>
+          <span>MRR@10 · GSPRec</span>
+        </div>
+      </div>
+
+      <h3 class="eval-heading">Perbandingan metode</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metode</th><th>NDCG@5</th><th>NDCG@10</th><th>NDCG@20</th>
+              <th>MRR@5</th><th>MRR@10</th><th>MRR@20</th><th>Users</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-table-body"></tbody>
+        </table>
+      </div>
+
+      <h3 class="eval-heading">Ablation study</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Variasi</th><th>Keterangan</th><th>NDCG@10</th><th>MRR@10</th><th>Users</th></tr>
+          </thead>
+          <tbody id="ablation-table-body"></tbody>
+        </table>
+      </div>
+
+      <p class="small">
+        Evaluasi dilakukan secara offline pada test set. NDCG mengukur kualitas
+        urutan rekomendasi, sedangkan MRR mengukur posisi item relevan pertama.
+        Ablation study dilakukan untuk melihat kontribusi setiap komponen terhadap performa model GSPRec.
+      </p>
+    </details>
+  </section>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -310,6 +361,66 @@ function renderCalculation(calc) {
   tbody.innerHTML=calc.fusion.items.map(item=>`<tr><td>${item.rank}</td><td>${esc(item.name)}<div class="small">${esc(item.artist)}</div></td><td>${fmt(item.bp_score,6)}</td><td>${fmt(item.lp_score,6)}</td><td><b>${fmt(item.final_score,6)}</b></td></tr>`).join('');
 }
 
+// Menampilkan metrik evaluasi offline yang sudah disimpan di artifacts/config.json.
+function renderEvaluation() {
+  const metrics = Array.isArray(appConfig?.metrics) ? appConfig.metrics : [];
+  const ablations = Array.isArray(appConfig?.ablation_metrics) ? appConfig.ablation_metrics : [];
+  const gsprec = metrics.find(row => row.Method === 'GSPRec');
+
+  const formatMetric = value => {
+    if (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))) return '—';
+    return Number(value).toFixed(5);
+  };
+
+  const testUsers = appConfig.evaluation?.test_users ?? gsprec?.['Evaluated Users'];
+  const testTargets = appConfig.evaluation?.test_target_pairs;
+  $('evaluation-status').textContent = metrics.length
+    ? `Hasil evaluasi offline pada test set: ${testUsers ?? '—'} pengguna dan ${testTargets !== undefined ? Number(testTargets).toLocaleString('id-ID') : '—'} target interaksi.`
+    : 'Data metrik evaluasi tidak tersedia di konfigurasi model.';
+
+  $('metric-ndcg').textContent = gsprec ? formatMetric(gsprec['NDCG@10']) : '—';
+  $('metric-mrr').textContent = gsprec ? formatMetric(gsprec['MRR@10']) : '—';
+
+  $('metrics-table-body').innerHTML = metrics.length
+    ? metrics.map(row => `
+        <tr>
+          <td>${esc(row.Method)}</td>
+          <td>${formatMetric(row['NDCG@5'])}</td>
+          <td><b>${formatMetric(row['NDCG@10'])}</b></td>
+          <td>${formatMetric(row['NDCG@20'])}</td>
+          <td>${formatMetric(row['MRR@5'])}</td>
+          <td><b>${formatMetric(row['MRR@10'])}</b></td>
+          <td>${formatMetric(row['MRR@20'])}</td>
+          <td>${formatMetric(row['Evaluated Users'])}</td>
+        </tr>`).join('')
+    : '<tr><td colspan="8">Data tidak tersedia.</td></tr>';
+  const ablationInfo = [
+    { key: 'GSPRec-NB', label: 'GSPRec-NB', description: 'Tanpa Band-Pass (LP-only)' },
+    { key: 'GSPRec-NL', label: 'GSPRec-NL', description: 'Tanpa Low-Pass (BP-only)' },
+    { key: 'GSPRec', label: 'GSPRec', description: 'Model lengkap' },
+    { key: 'GSPRec-NS', label: 'GSPRec-NS', description: 'Tanpa item-item graph' },
+    { key: 'GSPRec-SE', label: 'GSPRec-SE', description: 'Menggunakan direct edges tanpa multi-hop diffusion' }
+  ];
+  const getAblationInfo = method => {
+    const name = String(method || '').trim();
+    return ablationInfo.find(item => name === item.key || name.startsWith(item.key + ' ') || name.startsWith(item.key + ' ('));
+  };
+
+  $('ablation-table-body').innerHTML = ablations.length
+    ? ablations.map(row => {
+        const info = getAblationInfo(row.Method);
+        return `
+        <tr>
+          <td>${esc(info ? info.label : row.Method)}</td>
+          <td>${esc(info ? info.description : '—')}</td>
+          <td><b>${formatMetric(row['NDCG@10'])}</b></td>
+          <td><b>${formatMetric(row['MRR@10'])}</b></td>
+          <td>${formatMetric(row['Evaluated Users'])}</td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="5">Data ablation tidak tersedia.</td></tr>';
+}
+
 async function getRecommendations() {
   if(!selected.size)return;
   const button=$('recommend');button.disabled=true;button.textContent='Menghitung...';
@@ -338,8 +449,10 @@ async function init() {
     $('param-phi').textContent=appConfig.best.phi;
     $('model-meta').textContent=`${appConfig.model.diffusion_depth}-hop diffusion · α=${appConfig.model.alpha} · ${appConfig.model.eigenpairs} eigenpair · ${appConfig.n_interactions.toLocaleString('id-ID')} interaksi unik training`;
     drawFilterChart();
+    renderEvaluation();
   } catch(error) {
     $('model-meta').textContent=`Informasi model tidak dapat dimuat: ${error.message}`;
+    $('evaluation-status').textContent=`Evaluasi tidak dapat dimuat: ${error.message}`;
   }
 }
 
