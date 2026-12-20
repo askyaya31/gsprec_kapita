@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -59,7 +60,65 @@ input::placeholder{color:#9A8B7D}
 .component-card ol{padding-left:22px;margin:0}
 .component-card li{font-size:11px;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .component-card li:last-child{border-bottom:0}
-@media(max-width:760px){.component-rankings{grid-template-columns:1fr}.catalog-sort{grid-template-columns:1fr;gap:5px}}
+
+/* Pilihan metode rekomendasi */
+.recommendation-options{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0 22px;
+}
+.recommendation-option{
+  position:relative;
+  min-width:0;
+  padding:16px 13px;
+  text-align:left;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#FFFAF3;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .18s,background .18s;
+}
+.recommendation-option:hover{
+  border-color:var(--line-strong);
+  background:#F8F0E5;
+}
+.recommendation-option.active{
+  border:2px solid var(--caput);
+  background:#F5E9DF;
+  padding:15px 12px;
+}
+.recommendation-top{
+  display:inline-block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
+  color:var(--caput);
+  background:#EEDDD0;
+  padding:4px 7px;
+  border-radius:5px;
+  margin-bottom:9px;
+}
+.recommendation-option strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+  color:var(--caput);
+}
+.recommendation-option p{
+  font-size:11px;
+  line-height:1.45;
+  color:var(--muted);
+  margin:0;
+}
+@media(max-width:760px){
+  .component-rankings{grid-template-columns:1fr}
+  .catalog-sort{grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:600px){
+  .recommendation-options{grid-template-columns:1fr}
+}
 .searchbar button:active,.primary:active{transform:translateY(1px)}
 .track-list{list-style:none;padding:0;margin:13px 0 0;max-height:440px;overflow:auto}
 .track-list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
@@ -217,6 +276,29 @@ input::placeholder{color:#9A8B7D}
       <div class="panel-head">
         <h2>Recommended for you</h2>
         <span class="count" id="result-count">0 lagu</span>
+      </div>
+
+      <div class="recommendation-options hidden" id="recommendation-options">
+        <button type="button" class="recommendation-option active"
+          data-method="fusion" aria-pressed="true">
+          <span class="recommendation-top">TOP 1</span>
+          <strong>Rekomendasi Terbaik</strong>
+          <p>Gabungan pola preferensi umum dan spesifik (GSPRec).</p>
+        </button>
+
+        <button type="button" class="recommendation-option"
+          data-method="low_pass" aria-pressed="false">
+          <span class="recommendation-top">TOP 2</span>
+          <strong>Rekomendasi Populer</strong>
+          <p>Berdasarkan pola preferensi umum (Low-Pass).</p>
+        </button>
+
+        <button type="button" class="recommendation-option"
+          data-method="band_pass" aria-pressed="false">
+          <span class="recommendation-top">TOP 3</span>
+          <strong>Rekomendasi Spesifik</strong>
+          <p>Berdasarkan pola preferensi yang lebih khusus (Band-Pass).</p>
+        </button>
       </div>
 
       <div class="empty hidden" id="result-empty">Tidak ada kandidat rekomendasi.</div>
@@ -405,6 +487,8 @@ const trackCache = new Map();
 let appConfig = null;
 let searchTimer = null;
 let resultCatalogTimer = null;
+let currentRecommendationData = null;
+let currentRecommendationMethod = 'fusion';
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fmt = (value, digits=4) => Number(value).toFixed(digits);
@@ -550,39 +634,32 @@ function renderSelected() {
 }
 
 function renderRecommendations(data) {
-  const items=data.items || [];
-  $('result-empty').classList.toggle('hidden',items.length>0);
-  $('result-empty').textContent=items.length?'':'Tidak ada kandidat rekomendasi.';
+  currentRecommendationData = data;
+  currentRecommendationMethod = 'fusion';
 
-  if(!items.length){
-    $('recommendations').innerHTML='';
+  const fusionItems = data.rankings?.fusion?.length
+    ? data.rankings.fusion
+    : (data.items || []);
+
+  if (!fusionItems.length) {
+    $('result-empty').classList.remove('hidden');
+    $('result-empty').textContent = 'Tidak ada kandidat rekomendasi.';
+    $('recommendations').innerHTML = '';
+    $('recommendation-options').classList.add('hidden');
     $('calculation-details').classList.add('hidden');
     $('component-ranking-section').classList.add('hidden');
     return;
   }
 
-  const min=Math.min(...items.map(item=>item.score));
-  const max=Math.max(...items.map(item=>item.score));
+  $('result-empty').classList.add('hidden');
+  $('recommendation-options').classList.remove('hidden');
 
-  $('recommendations').innerHTML=items.map(item=>{
-    const width=max===min?100:Math.max(3,(item.score-min)/(max-min)*100);
-    return `<li class="result-row">
-      <span class="rank">${String(item.rank).padStart(2,'0')}</span>
-      <div class="result-art">♫</div>
-      <div class="result-name">
-        <strong>${esc(item.name)}</strong>
-        <span class="small">${esc(item.artist)}</span>
-        <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
-      </div>
-      <span class="score">${fmt(item.score,4)}</span>
-    </li>`;
-  }).join('');
+  const playlistName = $('playlist-name').value.trim();
+  $('result-heading').textContent = playlistName
+    ? `Made for ${playlistName}`
+    : 'Your recommendations';
 
-  $('result-count').textContent=`${items.length} lagu`;
-
-  const playlistName=$('playlist-name').value.trim();
-  $('result-heading').textContent=playlistName ? `Made for ${playlistName}` : 'Your recommendations';
-  $('result-subtitle').textContent=`Berdasarkan ${selected.size} lagu pilihanmu menggunakan GSPRec.`;
+  renderSelectedRecommendation();
 
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
@@ -594,6 +671,68 @@ function renderRecommendations(data) {
   $('calculation-details').classList.remove('hidden');
 
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderSelectedRecommendation() {
+  if (!currentRecommendationData) return;
+
+  const rankings = currentRecommendationData.rankings || {};
+
+  const methods = {
+    fusion: {
+      items: rankings.fusion?.length
+        ? rankings.fusion
+        : (currentRecommendationData.items || []),
+      description: 'Gabungan pola preferensi umum dan spesifik (GSPRec).'
+    },
+    low_pass: {
+      items: rankings.low_pass || [],
+      description: 'Berdasarkan pola preferensi umum (Low-Pass).'
+    },
+    band_pass: {
+      items: rankings.band_pass || [],
+      description: 'Berdasarkan pola preferensi yang lebih khusus (Band-Pass).'
+    }
+  };
+
+  const current = methods[currentRecommendationMethod];
+  const items = current.items;
+
+  document.querySelectorAll('.recommendation-option').forEach(button => {
+    const active = button.dataset.method === currentRecommendationMethod;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  $('result-subtitle').textContent = current.description;
+  $('result-count').textContent = `${items.length} lagu`;
+  $('result-empty').classList.toggle('hidden', items.length > 0);
+
+  if (!items.length) {
+    $('recommendations').innerHTML = '';
+    $('result-empty').textContent = 'Tidak ada kandidat rekomendasi untuk metode ini.';
+    return;
+  }
+
+  const scores = items.map(item => Number(item.score) || 0);
+  const min = Math.min(...scores);
+  const max = Math.max(...scores);
+
+  $('recommendations').innerHTML = items.map((item, index) => {
+    const score = Number(item.score) || 0;
+    const width = max === min ? 100 : Math.max(3, (score - min) / (max - min) * 100);
+
+    return `<li class="result-row">
+      <span class="rank">${String(item.rank ?? index + 1).padStart(2, '0')}</span>
+      <div class="result-art">♫</div>
+      <div class="result-name">
+        <strong>${esc(item.name)}</strong>
+        <span class="small">${esc(item.artist || '')}</span>
+        <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
+      </div>
+      <span class="score">${fmt(score, 4)}</span>
+    </li>`;
+  }).join('');
 }
 
 function renderComponentRankings(rankings) {
@@ -772,6 +911,14 @@ $('result-catalog-query').addEventListener('keydown',event=>{
 
 $('result-catalog-details').addEventListener('toggle',event=>{
   if(event.target.open)searchResultCatalog();
+});
+
+$('recommendation-options').addEventListener('click', event => {
+  const button = event.target.closest('.recommendation-option');
+  if (!button || !currentRecommendationData) return;
+
+  currentRecommendationMethod = button.dataset.method;
+  renderSelectedRecommendation();
 });
 
 $('back-to-selection').addEventListener('click',()=>{
