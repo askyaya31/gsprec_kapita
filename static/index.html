@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GSPRec | Temukan Musik Baru</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root{
-  color-scheme:light;
   --bg:#F4EBDD;
   --surface:#FFFCF6;
   --playlist:#F8F1E7;
@@ -26,72 +26,338 @@
 }
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",Arial,sans-serif}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 "DM Sans",Arial,sans-serif;
+}
+
 button,input,select{font:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:28px 30px 64px}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:54px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--tan);
+  outline-offset:2px;
+}
+
+.wrap{
+  max-width:1160px;
+  margin:0 auto;
+  padding:28px 30px 64px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:54px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+
 .brand{display:flex;align-items:center;gap:10px}
-.brand-name{font:700 24px/1 "Playfair Display",Georgia,serif;letter-spacing:-.5px;color:var(--caput)}
-.brand-note{font-size:10px;color:var(--coffee);letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
 
-.hero{text-align:center;margin:0 auto 38px;max-width:790px}
-.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--coffee);font-weight:800;margin:0 0 12px}
-.hero h1,.result-hero h1{font:600 clamp(40px,6vw,68px)/1.06 "Playfair Display",Georgia,serif;letter-spacing:-1.5px;color:var(--ink);margin:0 0 12px}
-.hero h1 em,.result-hero h1 em{color:var(--caput);font-weight:500}
-.hero p,.result-hero p{margin:0;color:var(--muted);font-size:14px}
+.brand-name{
+  font:700 24px/1 "Playfair Display",Georgia,serif;
+  letter-spacing:-.5px;
+  color:var(--caput);
+}
 
-.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:20px;align-items:start}
-.panel{min-width:0;padding:24px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.brand-note{
+  font-size:10px;
+  color:var(--coffee);
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.hero{
+  text-align:center;
+  margin:0 auto 38px;
+  max-width:790px;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--coffee);
+  font-weight:800;
+  margin:0 0 12px;
+}
+
+.hero h1,.result-hero h1{
+  font:600 clamp(40px,6vw,68px)/1.06 "Playfair Display",Georgia,serif;
+  letter-spacing:-1.5px;
+  color:var(--ink);
+  margin:0 0 12px;
+}
+
+.hero h1 em,.result-hero h1 em{
+  color:var(--caput);
+  font-weight:500;
+}
+
+.hero p,.result-hero p{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
+  gap:20px;
+  align-items:start;
+}
+
+.panel{
+  min-width:0;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+
 .search-panel{background:var(--surface)}
-.playlist-panel{background:var(--playlist);border-color:var(--line-strong)}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
-.panel h2{font:600 25px/1.2 "Playfair Display",Georgia,serif;color:var(--ink);margin:0}
-.count{flex:none;font-size:11px;font-weight:700;color:var(--coffee);background:#F0E4D5;border:1px solid #E4D3BD;border-radius:7px;padding:5px 9px}
-.playlist-panel .count{background:rgba(255,252,246,.55);border-color:rgba(111,77,56,.16)}
+
+.playlist-panel{
+  background:var(--playlist);
+  border-color:var(--line-strong);
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
+}
+
+.panel h2{
+  font:600 25px/1.2 "Playfair Display",Georgia,serif;
+  color:var(--ink);
+  margin:0;
+}
+
+.count{
+  flex:none;
+  font-size:11px;
+  font-weight:700;
+  color:var(--coffee);
+  background:#F0E4D5;
+  border:1px solid #E4D3BD;
+  border-radius:7px;
+  padding:5px 9px;
+}
+
+.playlist-panel .count{
+  background:rgba(255,252,246,.55);
+  border-color:rgba(111,77,56,.16);
+}
 
 .searchbar{display:flex;gap:9px}
+
 .searchbar input{min-width:0;flex:1}
-input[type=search],input[type=text],select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--input);color:var(--ink);font:inherit}
+
+input[type=search],input[type=text],select{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:var(--input);
+  color:var(--ink);
+  font:inherit;
+}
+
 input::placeholder{color:#9A8B7D}
-.searchbar button,.primary{border:0;border-radius:8px;padding:12px 19px;background:var(--caput);color:#FFF9F0;font-weight:700;cursor:pointer;transition:background .16s ease,transform .16s ease}
+
+.searchbar button,.primary{
+  border:0;
+  border-radius:8px;
+  padding:12px 19px;
+  background:var(--caput);
+  color:#FFF9F0;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .16s ease,transform .16s ease;
+}
+
 .searchbar button:hover,.primary:hover{background:#4D191D}
 .searchbar button:active,.primary:active{transform:translateY(1px)}
 
-.track-list{list-style:none;padding:0;margin:13px 0 0;max-height:440px;overflow:auto}
-.track-list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
-.track-art{width:52px;height:52px;flex:none;border-radius:7px;background:#E8D7C2;display:grid;place-items:center;color:var(--coffee);font-size:20px;font-weight:700}
+.track-list{
+  list-style:none;
+  padding:0;
+  margin:13px 0 0;
+  max-height:440px;
+  overflow:auto;
+}
+
+.track-list li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 2px;
+  border-bottom:1px solid var(--line);
+}
+
+.track-art{
+  width:52px;
+  height:52px;
+  flex:none;
+  border-radius:7px;
+  background:#E8D7C2;
+  display:grid;
+  place-items:center;
+  color:var(--coffee);
+  font-size:20px;
+  font-weight:700;
+}
+
 .track-info{min-width:0;flex:1}
-.track-info strong{display:block;font-weight:700;line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+
+.track-info strong{
+  display:block;
+  font-weight:700;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+
 .track-info span{font-size:12px;color:var(--muted)}
-.add,.remove{flex:none;border:1px solid #D4C0A8;background:transparent;color:var(--caput);border-radius:7px;width:36px;height:36px;font-size:20px;font-weight:600;cursor:pointer}
+
+.add,.remove{
+  flex:none;
+  border:1px solid #D4C0A8;
+  background:transparent;
+  color:var(--caput);
+  border-radius:7px;
+  width:36px;
+  height:36px;
+  font-size:20px;
+  font-weight:600;
+  cursor:pointer;
+}
+
 .add:hover,.remove:hover{background:var(--soft)}
 .add:disabled{opacity:.35;cursor:default}
 
-.empty{color:var(--muted);padding:24px 4px;text-align:center}
+.empty{
+  color:var(--muted);
+  padding:24px 4px;
+  text-align:center;
+}
+
 .playlist-name{margin:0 0 12px}
-.playlist-panel input[type=text],.playlist-panel select{background:var(--input);border-color:#D5C0A6}
-.selected-list{list-style:none;padding:0;margin:12px 0 0}
-.selected-list li{display:flex;align-items:center;gap:11px;padding:9px 10px;margin:0 0 8px;border:1px solid rgba(111,77,56,.12);border-radius:8px;background:rgba(255,252,246,.58)}
-.selected-list .track-art{width:45px;height:45px;background:#DCC4A7}
+
+.playlist-panel input[type=text],.playlist-panel select{
+  background:var(--input);
+  border-color:#D5C0A6;
+}
+
+.selected-list{
+  list-style:none;
+  padding:0;
+  margin:12px 0 0;
+}
+
+.selected-list li{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 10px;
+  margin:0 0 8px;
+  border:1px solid rgba(111,77,56,.12);
+  border-radius:8px;
+  background:rgba(255,252,246,.58);
+}
+
+.selected-list .track-art{
+  width:45px;
+  height:45px;
+  background:#DCC4A7;
+}
+
 .selected-list .track-info strong{font-size:13px}
 .selected-list .track-info span{font-size:11px}
-.selected-empty{border:1px dashed #C7AB8B;border-radius:8px;padding:22px 14px;text-align:center;color:#806E5E;font-size:13px;margin-top:12px;background:rgba(255,252,246,.25)}
 
-.control-row{display:grid;grid-template-columns:1fr;gap:7px;margin-top:20px}
-.control-row label{font-size:12px;font-weight:700;color:var(--coffee)}
-.primary{width:100%;margin-top:16px;padding:14px 18px;letter-spacing:.1px}
+.selected-empty{
+  border:1px dashed #C7AB8B;
+  border-radius:8px;
+  padding:22px 14px;
+  text-align:center;
+  color:#806E5E;
+  font-size:13px;
+  margin-top:12px;
+  background:rgba(255,252,246,.25);
+}
+
+.control-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:7px;
+  margin-top:20px;
+}
+
+.control-row label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--coffee);
+}
+
+.primary{
+  width:100%;
+  margin-top:16px;
+  padding:14px 18px;
+  letter-spacing:.1px;
+}
+
 .primary:disabled{opacity:.45;cursor:default}
-.helper{font-size:11px;color:#806E5E;margin:9px 0 0}
+
+.helper{
+  font-size:11px;
+  color:#806E5E;
+  margin:9px 0 0;
+}
+
 .hidden{display:none!important}
 
-.back-button{border:1px solid var(--line-strong);background:transparent;color:var(--caput);border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}
+.back-button{
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--caput);
+  border-radius:8px;
+  padding:9px 13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
 .back-button:hover{background:var(--soft)}
-.result-hero{text-align:center;margin:0 auto 28px;position:relative;padding:0 190px}
-.result-hero .back-button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+
+.result-hero{
+  text-align:center;
+  margin:0 auto 28px;
+  position:relative;
+  padding:0 190px;
+}
+
+.result-hero .back-button{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+}
+
 .result-hero h1{font-size:clamp(38px,5.5vw,60px)}
-.result-panel{max-width:900px;margin:0 auto;background:var(--surface)}
+
+.result-panel{
+  max-width:900px;
+  margin:0 auto;
+  background:var(--surface);
+}
 
 .recommendation-section{
   border:1px solid var(--line);
@@ -100,10 +366,12 @@ input::placeholder{color:#9A8B7D}
   margin:0 0 13px;
   overflow:hidden;
 }
+
 .recommendation-section.primary-section{
   border-color:var(--line-strong);
   background:#FFFCF6;
 }
+
 .recommendation-section summary{
   display:flex;
   justify-content:space-between;
@@ -113,7 +381,9 @@ input::placeholder{color:#9A8B7D}
   cursor:pointer;
   list-style:none;
 }
+
 .recommendation-section summary::-webkit-details-marker{display:none}
+
 .recommendation-section summary::after{
   content:"+";
   font-size:20px;
@@ -121,25 +391,30 @@ input::placeholder{color:#9A8B7D}
   color:var(--coffee);
   flex:none;
 }
+
 .recommendation-section[open] summary::after{content:"−"}
-.recommendation-section.primary-section summary{border-bottom:1px solid var(--line)}
+
 .rec-heading{min-width:0}
+
 .rec-heading strong{
   display:block;
   font:600 20px/1.25 "Playfair Display",Georgia,serif;
   color:var(--caput);
 }
+
 .rec-heading span{
   display:block;
   margin-top:4px;
   color:var(--muted);
   font-size:11px;
 }
+
 .recommendation-list{
   list-style:none;
   padding:0 16px;
   margin:0;
 }
+
 .recommendation-row{
   display:flex;
   align-items:center;
@@ -147,7 +422,9 @@ input::placeholder{color:#9A8B7D}
   padding:13px 2px;
   border-bottom:1px solid var(--line);
 }
+
 .recommendation-row:last-child{border-bottom:0}
+
 .recommendation-top{
   flex:none;
   min-width:54px;
@@ -160,6 +437,7 @@ input::placeholder{color:#9A8B7D}
   border-radius:5px;
   padding:6px 7px;
 }
+
 .recommendation-art{
   width:46px;
   height:46px;
@@ -171,36 +449,97 @@ input::placeholder{color:#9A8B7D}
   font-size:19px;
   color:var(--coffee);
 }
-.recommendation-name{flex:1;min-width:0}
-.recommendation-name strong{display:block;font-weight:700;overflow-wrap:anywhere}
-.recommendation-name span{display:block;color:var(--muted);font-size:12px}
-.recommendation-score{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bar-bg{height:4px;background:#EAE1D6;border-radius:5px;margin-top:8px;overflow:hidden}
-.bar{height:100%;background:var(--caput);border-radius:5px}
 
-.details{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
-.details summary,.info-panel summary{font-weight:700;cursor:pointer;color:var(--caput)}
+.recommendation-name{flex:1;min-width:0}
+
+.recommendation-name strong{
+  display:block;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.recommendation-name span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.recommendation-score{
+  font-size:11px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+.bar-bg{
+  height:4px;
+  background:#EAE1D6;
+  border-radius:5px;
+  margin-top:8px;
+  overflow:hidden;
+}
+
+.bar{
+  height:100%;
+  background:var(--caput);
+  border-radius:5px;
+}
+
+.details{
+  margin-top:25px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+
+.details > details > summary,
+.info-panel summary{
+  font-weight:700;
+  cursor:pointer;
+  color:var(--caput);
+}
 
 .detail-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:14px;
+  gap:12px;
   margin-top:16px;
 }
 
 .calculation-step{
   border:1px solid var(--line);
   border-radius:11px;
-  padding:18px;
+  padding:16px;
   min-width:0;
   background:#FFFAF3;
 }
+
+.calculation-step > summary{
+  list-style:none;
+  cursor:pointer;
+}
+
+.calculation-step > summary::-webkit-details-marker{display:none}
+
+.calculation-step > summary::after{
+  content:"+";
+  margin-left:auto;
+  color:var(--coffee);
+  font-size:20px;
+  font-weight:500;
+  flex:none;
+}
+
+.calculation-step[open] > summary::after{content:"−"}
 
 .calculation-step-head{
   display:flex;
   align-items:center;
   gap:12px;
-  margin-bottom:15px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+
+.calculation-step[open] > .calculation-step-head{
   padding-bottom:12px;
   border-bottom:1px solid var(--line);
 }
@@ -218,6 +557,8 @@ input::placeholder{color:#9A8B7D}
   font-weight:800;
 }
 
+.step-heading{min-width:0}
+
 .step-heading h3{
   margin:0;
   font:600 19px/1.25 "Playfair Display",Georgia,serif;
@@ -234,6 +575,7 @@ input::placeholder{color:#9A8B7D}
   display:grid;
   grid-template-columns:1fr;
   gap:13px;
+  padding-top:15px;
 }
 
 .calculation-block{
@@ -249,9 +591,6 @@ input::placeholder{color:#9A8B7D}
   font-size:12px;
   color:var(--coffee);
 }
-
-.calculation-result{margin-top:0}
-.calculation-result h4{margin-bottom:5px}
 
 .calculation-note{
   margin:8px 0 0;
@@ -275,9 +614,11 @@ input::placeholder{color:#9A8B7D}
   overflow-x:auto;
   white-space:nowrap;
 }
+
 .math-formula i{font-style:italic}
 .math-formula sub{font-size:.72em;vertical-align:-.35em}
 .math-formula sup{font-size:.72em;vertical-align:.55em}
+
 .fraction{
   display:inline-flex;
   vertical-align:middle;
@@ -286,33 +627,110 @@ input::placeholder{color:#9A8B7D}
   line-height:1.12;
   margin:0 3px;
 }
-.fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 5px 2px}
-.fraction>span:last-child{padding-top:2px;font-size:.88em}
 
-.chart-wrap{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;background:#FFFCF7}
+.fraction>span:first-child{
+  border-bottom:1px solid currentColor;
+  padding:0 5px 2px;
+}
+
+.fraction>span:last-child{
+  padding-top:2px;
+  font-size:.88em;
+}
+
+.chart-wrap{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px;
+  margin-top:10px;
+  background:#FFFCF7;
+}
+
 .chart-title{font-weight:700;font-size:13px}
 .chart-sub,.small{font-size:11px;color:var(--muted)}
-.chart{width:100%;height:170px;display:block}
+
+.chart{
+  width:100%;
+  height:170px;
+  display:block;
+}
+
 .axis-label{font-size:10px;fill:var(--muted)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#C4934F}
+
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:5px;
+  background:#C4934F;
+}
+
 .dot.gold{background:var(--caput)}
 
-.data-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-.data-table th,.data-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.data-table th,.data-table td{
+  padding:7px 6px;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
 .data-table th:first-child,.data-table td:first-child{text-align:left}
 .table-scroll{overflow:auto}
-.similar-user{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
-.score-highlight{color:var(--caput);font-weight:700}
 
-.info-panel{max-width:900px;margin:20px auto 0;background:rgba(255,252,246,.62);box-shadow:none}
+.score-highlight{
+  color:var(--caput);
+  font-weight:700;
+}
+
+.info-panel{
+  max-width:900px;
+  margin:20px auto 0;
+  background:rgba(255,252,246,.62);
+  box-shadow:none;
+}
+
 .info-panel p{margin:10px 0 0}
-.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:14px 0}
-.param{padding:8px 18px;background:transparent;border:0;border-radius:0}
+
+.model-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin:14px 0;
+}
+
+.param{
+  padding:8px 18px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+
 .param:first-child{padding-left:0}
 .param+.param{border-left:1px solid var(--line)}
 .param b,.param span{display:block}
-.param b{font:600 19px "Playfair Display",Georgia,serif;color:var(--caput)}
+
+.param b{
+  font:600 19px "Playfair Display",Georgia,serif;
+  color:var(--caput);
+}
+
 .param span{font-size:11px;color:var(--muted)}
 .eval-heading{margin:18px 0 6px;color:var(--coffee);font-size:14px}
 .eval-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -322,10 +740,16 @@ input::placeholder{color:#9A8B7D}
   .wrap{padding:22px 16px 44px}
   .topbar{margin-bottom:34px}
 }
+
 @media(max-width:900px){
   .result-hero{padding:0}
-  .result-hero .back-button{position:static;transform:none;margin-top:18px}
+  .result-hero .back-button{
+    position:static;
+    transform:none;
+    margin-top:18px;
+  }
 }
+
 @media(max-width:480px){
   .wrap{padding-left:13px;padding-right:13px}
   .panel{padding:17px}
@@ -349,6 +773,7 @@ input::placeholder{color:#9A8B7D}
 
 <body>
 <div class="wrap">
+
   <div class="topbar">
     <div class="brand">
       <div>
@@ -359,6 +784,7 @@ input::placeholder{color:#9A8B7D}
     <div class="brand-note">Graph Signal Processing</div>
   </div>
 
+  <!-- HALAMAN PEMILIHAN LAGU -->
   <main id="selection-view">
     <section class="hero">
       <p class="eyebrow">Discover music that fits your taste</p>
@@ -372,10 +798,12 @@ input::placeholder{color:#9A8B7D}
           <h2>Search songs</h2>
           <span class="count">Katalog lagu</span>
         </div>
+
         <div class="searchbar">
           <input id="query" type="search" placeholder="Cari judul lagu atau artis..." aria-label="Cari lagu">
           <button id="search-button" type="button">Search</button>
         </div>
+
         <ul class="track-list" id="search-results">
           <li class="empty">Memuat katalog lagu...</li>
         </ul>
@@ -386,9 +814,16 @@ input::placeholder{color:#9A8B7D}
           <h2>Your playlist</h2>
           <span class="count" id="selected-count">0 lagu</span>
         </div>
+
         <input class="playlist-name" id="playlist-name" type="text" placeholder="Nama playlist (opsional)" aria-label="Nama playlist">
-        <div id="selected-empty" class="selected-empty">Belum ada lagu dipilih.<br>Tambahkan lagu dari hasil pencarian.</div>
+
+        <div id="selected-empty" class="selected-empty">
+          Belum ada lagu dipilih.<br>
+          Tambahkan lagu dari hasil pencarian.
+        </div>
+
         <ul class="selected-list" id="selected-tracks"></ul>
+
         <div class="control-row">
           <label for="topn">Jumlah rekomendasi</label>
           <select id="topn">
@@ -398,12 +833,14 @@ input::placeholder{color:#9A8B7D}
             <option value="30">30 lagu</option>
           </select>
         </div>
+
         <p class="helper">Lagu yang dipilih tidak akan ditampilkan kembali sebagai rekomendasi.</p>
         <button class="primary" id="recommend" disabled>Get recommendations</button>
       </section>
     </div>
   </main>
 
+  <!-- HALAMAN HASIL REKOMENDASI -->
   <main id="results-view" class="hidden">
     <section class="result-hero">
       <p class="eyebrow">Made for your taste</p>
@@ -421,6 +858,7 @@ input::placeholder{color:#9A8B7D}
       <div class="empty hidden" id="result-empty">Tidak ada kandidat rekomendasi.</div>
 
       <div id="recommendation-sections" class="hidden">
+
         <details class="recommendation-section primary-section" open>
           <summary>
             <div class="rec-heading">
@@ -450,8 +888,10 @@ input::placeholder{color:#9A8B7D}
           </summary>
           <ol class="recommendation-list" id="bp-recommendations"></ol>
         </details>
+
       </div>
 
+      <!-- DETAIL PERHITUNGAN -->
       <div class="details hidden" id="calculation-details">
         <details>
           <summary>Lihat proses perhitungan GSPRec</summary>
@@ -462,17 +902,18 @@ input::placeholder{color:#9A8B7D}
 
           <div class="detail-grid">
 
-            <!-- BAND-PASS -->
-            <section class="calculation-step">
-              <div class="calculation-step-head">
+            <!-- 01 BAND-PASS -->
+            <details class="calculation-step">
+              <summary class="calculation-step-head">
                 <span class="step-number">01</span>
                 <div class="step-heading">
                   <h3>Band-Pass Filtering</h3>
                   <p>Pemrosesan preferensi spesifik pengguna.</p>
                 </div>
-              </div>
+              </summary>
 
               <div class="calculation-content">
+
                 <div class="calculation-block">
                   <h4>Ringkasan sinyal input</h4>
                   <div id="input-summary" class="small"></div>
@@ -480,13 +921,16 @@ input::placeholder{color:#9A8B7D}
 
                 <div class="calculation-block">
                   <h4>Persamaan Band-Pass</h4>
+
                   <div class="formula math-formula">
                     <i>P</i> = <i>x</i> <i>D</i><sub>i</sub><sup>−1/2</sup>
                     <i>U</i><sub>i</sub>
                   </div>
+
                   <div class="formula math-formula" style="margin-top:8px">
                     <i>P</i>′ = <i>P</i> ⊙ <i>g</i><sub>BP</sub>(λ)
                   </div>
+
                   <p class="calculation-note">
                     Sinyal input ditransformasikan ke domain spektral,
                     kemudian difilter menggunakan respons Band-Pass.
@@ -496,11 +940,13 @@ input::placeholder{color:#9A8B7D}
                 <div class="calculation-block">
                   <h4>Hasil transformasi dan filtering</h4>
                   <div class="chart-sub">Koefisien sebelum dan sesudah filter.</div>
+
                   <div class="chart-wrap">
                     <svg id="coefficient-chart" class="chart"
                       viewBox="0 0 560 190"
                       role="img"
                       aria-label="Koefisien spektral Band-Pass"></svg>
+
                     <div class="legend">
                       <span><i class="dot"></i>Sebelum filter</span>
                       <span><i class="dot gold"></i>Sesudah filter</span>
@@ -508,37 +954,45 @@ input::placeholder{color:#9A8B7D}
                   </div>
                 </div>
 
-                <div class="calculation-block calculation-result">
+                <div class="calculation-block">
                   <h4>Hasil skor Band-Pass</h4>
+
                   <div class="table-scroll">
                     <table class="data-table">
                       <thead>
-                        <tr><th>Lagu</th><th>Skor BP</th></tr>
+                        <tr>
+                          <th>Lagu</th>
+                          <th>Skor BP</th>
+                        </tr>
                       </thead>
                       <tbody id="bp-score-body"></tbody>
                     </table>
                   </div>
+
                   <p class="calculation-note">
                     Skor menunjukkan tingkat kesesuaian setiap lagu berdasarkan
                     preferensi spesifik pengguna.
                   </p>
                 </div>
-              </div>
-            </section>
 
-            <!-- LOW-PASS -->
-            <section class="calculation-step">
-              <div class="calculation-step-head">
+              </div>
+            </details>
+
+            <!-- 02 LOW-PASS -->
+            <details class="calculation-step">
+              <summary class="calculation-step-head">
                 <span class="step-number">02</span>
                 <div class="step-heading">
                   <h3>Low-Pass Filtering</h3>
                   <p>Pemrosesan preferensi umum pengguna.</p>
                 </div>
-              </div>
+              </summary>
 
               <div class="calculation-content">
+
                 <div class="calculation-block">
                   <h4>Persamaan Low-Pass</h4>
+
                   <div class="formula math-formula">
                     <i>c</i><sub>new</sub> =
                     X̃<sub>u</sub> ×
@@ -547,6 +1001,7 @@ input::placeholder{color:#9A8B7D}
                       <span>√<i>n</i><sub>dipilih</sub></span>
                     </span>
                   </div>
+
                   <p class="calculation-note">
                     Sinyal pengguna diproses untuk memperoleh representasi
                     preferensi umum berdasarkan interaksi pengguna lain.
@@ -554,59 +1009,58 @@ input::placeholder{color:#9A8B7D}
                 </div>
 
                 <div class="calculation-block">
-                  <h4>Pengguna dengan kemiripan tertinggi</h4>
-                  <p class="small">
-                    Lima pengguna training dengan skor fold-in tertinggi:
-                  </p>
-                  <div id="similar-users"></div>
-                  <p class="calculation-note">
-                    Indeks yang ditampilkan merupakan indeks internal model.
-                  </p>
-                </div>
-
-                <div class="calculation-block calculation-result">
                   <h4>Hasil skor Low-Pass</h4>
+
                   <div class="table-scroll">
                     <table class="data-table">
                       <thead>
-                        <tr><th>Lagu</th><th>Skor LP</th></tr>
+                        <tr>
+                          <th>Lagu</th>
+                          <th>Skor LP</th>
+                        </tr>
                       </thead>
                       <tbody id="lp-score-body"></tbody>
                     </table>
                   </div>
+
                   <p class="calculation-note">
                     Skor menunjukkan tingkat kesesuaian setiap lagu berdasarkan
-                    pola preferensi umum.
+                    pola preferensi umum pengguna.
                   </p>
                 </div>
-              </div>
-            </section>
 
-            <!-- FUSION -->
-            <section class="calculation-step">
-              <div class="calculation-step-head">
+              </div>
+            </details>
+
+            <!-- 03 FUSION -->
+            <details class="calculation-step">
+              <summary class="calculation-step-head">
                 <span class="step-number">03</span>
                 <div class="step-heading">
                   <h3>Penggabungan Skor (Fusion)</h3>
                   <p>Menggabungkan hasil Band-Pass dan Low-Pass.</p>
                 </div>
-              </div>
+              </summary>
 
               <div class="calculation-content">
+
                 <div class="calculation-block">
                   <h4>Persamaan Fusion</h4>
+
                   <div class="formula math-formula">
                     <i>Y</i> = φ × <i>F</i><sub>BP</sub>
                     + (1 − φ) × <i>F</i><sub>LP</sub>
                   </div>
+
                   <p class="calculation-note">
                     Kedua skor dikombinasikan menggunakan bobot φ untuk
                     memperoleh skor akhir setiap kandidat lagu.
                   </p>
                 </div>
 
-                <div class="calculation-block calculation-result">
+                <div class="calculation-block">
                   <h4>Hasil perhitungan akhir</h4>
+
                   <div class="table-scroll">
                     <table class="data-table" id="score-table">
                       <thead>
@@ -621,13 +1075,15 @@ input::placeholder{color:#9A8B7D}
                       <tbody></tbody>
                     </table>
                   </div>
+
                   <p class="calculation-note">
                     Lagu input dikeluarkan dari kandidat. Lagu lainnya
                     diurutkan berdasarkan skor Fusion tertinggi.
                   </p>
                 </div>
+
               </div>
-            </section>
+            </details>
 
           </div>
         </details>
@@ -635,28 +1091,49 @@ input::placeholder{color:#9A8B7D}
     </section>
   </main>
 
+  <!-- INFORMASI MODEL -->
   <section class="panel info-panel" id="model-info">
     <details>
       <summary>Informasi model</summary>
-      <p class="small">Parameter model dipilih melalui tuning pada validation set dan digunakan tetap saat aplikasi berjalan.</p>
+
+      <p class="small">
+        Parameter model dipilih melalui tuning pada validation set dan digunakan tetap saat aplikasi berjalan.
+      </p>
+
       <div class="model-grid">
-        <div class="param"><b id="param-c">-</b><span>Band-pass center (c)</span></div>
-        <div class="param"><b id="param-w">-</b><span>Band-pass width (w)</span></div>
-        <div class="param"><b id="param-phi">-</b><span>Fusion weight (φ)</span></div>
+        <div class="param">
+          <b id="param-c">-</b>
+          <span>Band-pass center (c)</span>
+        </div>
+        <div class="param">
+          <b id="param-w">-</b>
+          <span>Band-pass width (w)</span>
+        </div>
+        <div class="param">
+          <b id="param-phi">-</b>
+          <span>Fusion weight (φ)</span>
+        </div>
       </div>
+
       <div class="small" id="model-meta">Memuat konfigurasi model...</div>
+
       <div class="chart-wrap">
         <div class="chart-title">Respons Gaussian band-pass</div>
         <div class="chart-sub">Respons filter terhadap eigenvalue ternormalisasi.</div>
-        <svg id="filter-chart" class="chart" viewBox="0 0 560 190" role="img" aria-label="Respons Gaussian band-pass terhadap eigenvalue ternormalisasi"></svg>
+        <svg id="filter-chart" class="chart" viewBox="0 0 560 190"
+          role="img"
+          aria-label="Respons Gaussian band-pass terhadap eigenvalue ternormalisasi"></svg>
       </div>
+
       <div class="small" id="spectrum-range" style="margin-top:7px"></div>
     </details>
   </section>
 
+  <!-- EVALUASI MODEL -->
   <section class="panel info-panel" id="evaluation-info">
     <details>
       <summary>Evaluasi performa model</summary>
+
       <p class="small" id="evaluation-status">Memuat hasil evaluasi model...</p>
 
       <div class="model-grid eval-kpis">
@@ -671,12 +1148,19 @@ input::placeholder{color:#9A8B7D}
       </div>
 
       <h3 class="eval-heading">Perbandingan metode</h3>
+
       <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Metode</th><th>NDCG@5</th><th>NDCG@10</th><th>NDCG@20</th>
-              <th>MRR@5</th><th>MRR@10</th><th>MRR@20</th><th>Users</th>
+              <th>Metode</th>
+              <th>NDCG@5</th>
+              <th>NDCG@10</th>
+              <th>NDCG@20</th>
+              <th>MRR@5</th>
+              <th>MRR@10</th>
+              <th>MRR@20</th>
+              <th>Users</th>
             </tr>
           </thead>
           <tbody id="metrics-table-body"></tbody>
@@ -684,10 +1168,17 @@ input::placeholder{color:#9A8B7D}
       </div>
 
       <h3 class="eval-heading">Ablation study</h3>
+
       <div class="table-scroll">
         <table class="data-table">
           <thead>
-            <tr><th>Variasi</th><th>Keterangan</th><th>NDCG@10</th><th>MRR@10</th><th>Users</th></tr>
+            <tr>
+              <th>Variasi</th>
+              <th>Keterangan</th>
+              <th>NDCG@10</th>
+              <th>MRR@10</th>
+              <th>Users</th>
+            </tr>
           </thead>
           <tbody id="ablation-table-body"></tbody>
         </table>
@@ -700,6 +1191,7 @@ input::placeholder{color:#9A8B7D}
       </p>
     </details>
   </section>
+
 </div>
 
 <script>
@@ -712,25 +1204,40 @@ let searchTimer = null;
 let currentRecommendationData = null;
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
 }[ch]));
 
-const fmt = (value, digits=4) => Number(value).toFixed(digits);
+const fmt = (value,digits=4) => Number(value).toFixed(digits);
 
-async function api(url, options={}) {
-  const response = await fetch(url, options);
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.detail || body.error || `HTTP ${response.status}`);
+async function api(url,options={}) {
+  const response = await fetch(url,options);
+  const body = await response.json().catch(()=>({}));
+
+  if(!response.ok) {
+    throw new Error(body.detail || body.error || `HTTP ${response.status}`);
+  }
+
   return body;
 }
 
-function drawLineChart(svg, series, xLabel, yLabel) {
+/* GRAFIK KOEFISIEN SPEKTRAL */
+function drawLineChart(svg,series,xLabel,yLabel) {
   const width=560,height=190,left=42,right=14,top=14,bottom=30;
-  const plotW=width-left-right, plotH=height-top-bottom;
-  const vals=series.flatMap(s=>s.values).filter(Number.isFinite);
-  let min=Math.min(0,...vals), max=Math.max(0,...vals);
+  const plotW=width-left-right;
+  const plotH=height-top-bottom;
 
-  if (Math.abs(max-min)<1e-12) { min=-1; max=1; }
+  const vals=series.flatMap(s=>s.values).filter(Number.isFinite);
+  let min=Math.min(0,...vals);
+  let max=Math.max(0,...vals);
+
+  if(Math.abs(max-min)<1e-12) {
+    min=-1;
+    max=1;
+  }
 
   const pad=(max-min)*0.08;
   min-=pad;
@@ -744,88 +1251,118 @@ function drawLineChart(svg, series, xLabel, yLabel) {
   [0,0.25,0.5,0.75,1].forEach(t=>{
     const yy=top+t*plotH;
     const v=max-t*(max-min);
+
     markup+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#E8DED1"/>`;
     markup+=`<text x="${left-7}" y="${yy+3}" text-anchor="end" class="axis-label">${v.toFixed(2)}</text>`;
   });
 
   const zeroY=y(0);
+
   markup+=`<line x1="${left}" y1="${zeroY}" x2="${width-right}" y2="${zeroY}" stroke="#B9A58F" stroke-dasharray="3 3"/>`;
 
   series.forEach(s=>{
     const points=s.values.map((v,i)=>`${x(i).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
+
     markup+=`<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   });
 
   markup+=`<line x1="${left}" y1="${top+plotH}" x2="${width-right}" y2="${top+plotH}" stroke="#B9A58F"/>`;
-  markup+=`<text x="${left}" y="${height-6}" class="axis-label">1</text><text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">${series[0].values.length}</text>`;
+  markup+=`<text x="${left}" y="${height-6}" class="axis-label">1</text>`;
+  markup+=`<text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">${series[0].values.length}</text>`;
   markup+=`<text x="${width/2}" y="${height-2}" text-anchor="middle" class="axis-label">${esc(xLabel)}</text>`;
   markup+=`<text x="11" y="${height/2}" transform="rotate(-90 11 ${height/2})" text-anchor="middle" class="axis-label">${esc(yLabel)}</text>`;
 
   svg.innerHTML=markup;
 }
 
+/* GRAFIK RESPONS FILTER */
 function drawFilterChart() {
-  if (!appConfig) return;
+  if(!appConfig) return;
 
   const svg=$('filter-chart');
   const width=560,height=190,left=42,right=14,top=14,bottom=30;
-  const plotW=width-left-right, plotH=height-top-bottom;
+  const plotW=width-left-right;
+  const plotH=height-top-bottom;
   const {c,w}=appConfig.best;
 
   const response=[];
+
   for(let i=0;i<=100;i++) {
     response.push(Math.exp(-(((i/100)-c)**2)/w));
   }
 
-  const pts=response.map((v,i)=>`${left+i/100*plotW},${top+(1-v)*plotH}`).join(' ');
+  const pts=response.map((v,i)=>
+    `${left+i/100*plotW},${top+(1-v)*plotH}`
+  ).join(' ');
+
   let content='';
 
   [0,0.5,1].forEach(v=>{
     const yy=top+(1-v)*plotH;
+
     content+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#E8DED1"/>`;
     content+=`<text x="${left-8}" y="${yy+3}" text-anchor="end" class="axis-label">${v.toFixed(1)}</text>`;
   });
 
   content+=`<polyline points="${pts}" fill="none" stroke="#6F4D38" stroke-width="2.8" stroke-linejoin="round"/>`;
   content+=`<line x1="${left}" y1="${top+plotH}" x2="${width-right}" y2="${top+plotH}" stroke="#B9A58F"/>`;
-  content+=`<text x="${left}" y="${height-6}" class="axis-label">0.0</text><text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">1.0</text>`;
+  content+=`<text x="${left}" y="${height-6}" class="axis-label">0.0</text>`;
+  content+=`<text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">1.0</text>`;
   content+=`<text x="${width/2}" y="${height-2}" text-anchor="middle" class="axis-label">Eigenvalue ternormalisasi</text>`;
   content+=`<text x="11" y="${height/2}" transform="rotate(-90 11 ${height/2})" text-anchor="middle" class="axis-label">Respons</text>`;
 
   svg.innerHTML=content;
 
-  $('spectrum-range').textContent=`Rentang eigenvalue tersimpan: ${fmt(appConfig.lambda_min_retained,6)} sampai ${fmt(appConfig.lambda_max_retained,6)}; jumlah eigenpair: ${appConfig.model.eigenpairs}.`;
+  $('spectrum-range').textContent=
+    `Rentang eigenvalue tersimpan: ${fmt(appConfig.lambda_min_retained,6)} sampai ${fmt(appConfig.lambda_max_retained,6)}; jumlah eigenpair: ${appConfig.model.eigenpairs}.`;
 }
 
+/* PENCARIAN LAGU */
 async function searchTracks() {
   const q=$('query').value;
 
   try {
-    const tracks=await api(`/api/tracks?q=${encodeURIComponent(q)}&limit=20&sort=popular`);
+    const tracks=await api(
+      `/api/tracks?q=${encodeURIComponent(q)}&limit=20&sort=popular`
+    );
 
-    if (!Array.isArray(tracks)) throw new Error('Respons katalog tidak berbentuk daftar lagu.');
+    if(!Array.isArray(tracks)) {
+      throw new Error('Respons katalog tidak berbentuk daftar lagu.');
+    }
 
     trackCache.clear();
-    tracks.forEach(track=>trackCache.set(String(track.id),track));
 
-    $('search-results').innerHTML=tracks.length ? tracks.map(track=>`
-      <li>
-        <div class="track-art">♫</div>
-        <div class="track-info">
-          <strong>${esc(track.name)}</strong>
-          <span>${esc(track.artist || `ID ${track.id}`)} · ${Number(track.listeners || 0).toLocaleString('id-ID')} pendengar</span>
-        </div>
-        <button type="button" class="add" data-track="${esc(track.id)}" aria-label="Tambahkan ${esc(track.name)}" ${selected.has(Number(track.id))?'disabled':''}>+</button>
-      </li>
-    `).join('') : '<li class="empty">Tidak ada lagu yang cocok.</li>';
+    tracks.forEach(track=>{
+      trackCache.set(String(track.id),track);
+    });
+
+    $('search-results').innerHTML=tracks.length
+      ? tracks.map(track=>`
+        <li>
+          <div class="track-art">♫</div>
+          <div class="track-info">
+            <strong>${esc(track.name)}</strong>
+            <span>${esc(track.artist || `ID ${track.id}`)} · ${Number(track.listeners || 0).toLocaleString('id-ID')} pendengar</span>
+          </div>
+          <button type="button"
+            class="add"
+            data-track="${esc(track.id)}"
+            aria-label="Tambahkan ${esc(track.name)}"
+            ${selected.has(Number(track.id))?'disabled':''}>+</button>
+        </li>
+      `).join('')
+      : '<li class="empty">Tidak ada lagu yang cocok.</li>';
 
   } catch(error) {
-    $('search-results').innerHTML=`<li class="empty">Gagal memuat katalog: ${esc(error.message)}</li>`;
+    $('search-results').innerHTML=
+      `<li class="empty">Gagal memuat katalog: ${esc(error.message)}</li>`;
   }
 }
 
+/* TAMBAH LAGU KE PLAYLIST */
 $('search-results').addEventListener('click',event=>{
   const button=event.target.closest('button[data-track]');
+
   if(!button || button.disabled) return;
 
   const track=trackCache.get(button.dataset.track);
@@ -839,6 +1376,7 @@ $('search-results').addEventListener('click',event=>{
   searchTracks();
 });
 
+/* TAMPILKAN PLAYLIST */
 function renderSelected() {
   $('selected-tracks').innerHTML=[...selected.values()].map(track=>`
     <li>
@@ -847,7 +1385,9 @@ function renderSelected() {
         <strong>${esc(track.name)}</strong>
         <span>${esc(track.artist || `ID ${track.id}`)}</span>
       </div>
-      <button class="remove" data-remove="${track.id}" aria-label="Hapus ${esc(track.name)}">−</button>
+      <button class="remove"
+        data-remove="${track.id}"
+        aria-label="Hapus ${esc(track.name)}">−</button>
     </li>
   `).join('');
 
@@ -865,7 +1405,8 @@ function renderSelected() {
   $('recommend').disabled=selected.size===0;
 }
 
-function renderRecommendationList(elementId, items) {
+/* TAMPILKAN DAFTAR REKOMENDASI */
+function renderRecommendationList(elementId,items) {
   const list=$(elementId);
   const songs=items || [];
 
@@ -890,7 +1431,9 @@ function renderRecommendationList(elementId, items) {
         <div class="recommendation-name">
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.artist || '')}</span>
-          <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
+          <div class="bar-bg">
+            <div class="bar" style="width:${width}%"></div>
+          </div>
         </div>
         <span class="recommendation-score">${fmt(score,4)}</span>
       </li>
@@ -898,11 +1441,15 @@ function renderRecommendationList(elementId, items) {
   }).join('');
 }
 
+/* TAMPILKAN HASIL REKOMENDASI */
 function renderRecommendations(data) {
   currentRecommendationData=data;
 
   const rankings=data.rankings || {};
-  const fusion=rankings.fusion?.length ? rankings.fusion : (data.items || []);
+  const fusion=rankings.fusion?.length
+    ? rankings.fusion
+    : (data.items || []);
+
   const lowPass=rankings.low_pass || [];
   const bandPass=rankings.band_pass || [];
 
@@ -924,11 +1471,13 @@ function renderRecommendations(data) {
   $('result-count').textContent=`${fusion.length} lagu`;
 
   const playlistName=$('playlist-name').value.trim();
+
   $('result-heading').textContent=playlistName
     ? `Made for ${playlistName}`
     : 'Your recommendations';
 
-  $('result-subtitle').textContent=`Berdasarkan ${selected.size} lagu pilihanmu.`;
+  $('result-subtitle').textContent=
+    `Berdasarkan ${selected.size} lagu pilihanmu.`;
 
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
@@ -943,8 +1492,9 @@ function renderRecommendations(data) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+/* DETAIL PERHITUNGAN */
 function renderCalculation(calc) {
-  if(!calc)return;
+  if(!calc) return;
 
   const items=calc.fusion?.items || [];
 
@@ -961,14 +1511,6 @@ function renderCalculation(calc) {
       color:'#632024'
     }
   ],'Indeks eigenpair','Koefisien');
-
-  $('similar-users').innerHTML=(calc.low_pass?.similar_users || [])
-    .map(user=>`
-      <div class="similar-user">
-        <span>${esc(user.label)}</span>
-        <b>${fmt(user.similarity_score,6)}</b>
-      </div>
-    `).join('') || '<p class="small">Data pengguna tidak tersedia.</p>';
 
   $('bp-score-body').innerHTML=items.map(item=>`
     <tr>
@@ -1000,13 +1542,23 @@ function renderCalculation(calc) {
   `).join('') || '<tr><td colspan="5">Data tidak tersedia.</td></tr>';
 }
 
+/* EVALUASI MODEL */
 function renderEvaluation() {
-  const metrics=Array.isArray(appConfig?.metrics)?appConfig.metrics:[];
-  const ablations=Array.isArray(appConfig?.ablation_metrics)?appConfig.ablation_metrics:[];
+  const metrics=Array.isArray(appConfig?.metrics)
+    ? appConfig.metrics
+    : [];
+
+  const ablations=Array.isArray(appConfig?.ablation_metrics)
+    ? appConfig.ablation_metrics
+    : [];
+
   const gsprec=metrics.find(row=>row.Method==='GSPRec');
 
   const formatMetric=value=>{
-    if(value===null || value===undefined || value==='' || !Number.isFinite(Number(value))) return '—';
+    if(value===null || value===undefined || value==='' || !Number.isFinite(Number(value))) {
+      return '—';
+    }
+
     return Number(value).toFixed(5);
   };
 
@@ -1017,8 +1569,11 @@ function renderEvaluation() {
     ? `Hasil evaluasi offline pada test set: ${testUsers ?? '—'} pengguna dan ${testTargets!==undefined?Number(testTargets).toLocaleString('id-ID'):'—'} target interaksi.`
     : 'Data metrik evaluasi tidak tersedia di konfigurasi model.';
 
-  $('metric-ndcg').textContent=gsprec?formatMetric(gsprec['NDCG@10']):'—';
-  $('metric-mrr').textContent=gsprec?formatMetric(gsprec['MRR@10']):'—';
+  $('metric-ndcg').textContent=
+    gsprec?formatMetric(gsprec['NDCG@10']):'—';
+
+  $('metric-mrr').textContent=
+    gsprec?formatMetric(gsprec['MRR@10']):'—';
 
   $('metrics-table-body').innerHTML=metrics.length
     ? metrics.map(row=>`
@@ -1036,21 +1591,47 @@ function renderEvaluation() {
     : '<tr><td colspan="8">Data tidak tersedia.</td></tr>';
 
   const ablationInfo=[
-    {key:'GSPRec-NB',label:'GSPRec-NB',description:'Tanpa Band-Pass (LP-only)'},
-    {key:'GSPRec-NL',label:'GSPRec-NL',description:'Tanpa Low-Pass (BP-only)'},
-    {key:'GSPRec',label:'GSPRec',description:'Model lengkap'},
-    {key:'GSPRec-NS',label:'GSPRec-NS',description:'Tanpa item-item graph'},
-    {key:'GSPRec-SE',label:'GSPRec-SE',description:'Menggunakan direct edges tanpa multi-hop diffusion'}
+    {
+      key:'GSPRec-NB',
+      label:'GSPRec-NB',
+      description:'Tanpa Band-Pass (LP-only)'
+    },
+    {
+      key:'GSPRec-NL',
+      label:'GSPRec-NL',
+      description:'Tanpa Low-Pass (BP-only)'
+    },
+    {
+      key:'GSPRec',
+      label:'GSPRec',
+      description:'Model lengkap'
+    },
+    {
+      key:'GSPRec-NS',
+      label:'GSPRec-NS',
+      description:'Tanpa item-item graph'
+    },
+    {
+      key:'GSPRec-SE',
+      label:'GSPRec-SE',
+      description:'Menggunakan direct edges tanpa multi-hop diffusion'
+    }
   ];
 
   const getAblationInfo=method=>{
     const name=String(method||'').trim();
-    return ablationInfo.find(item=>name===item.key || name.startsWith(item.key+' ') || name.startsWith(item.key+' ('));
+
+    return ablationInfo.find(item=>
+      name===item.key ||
+      name.startsWith(item.key+' ') ||
+      name.startsWith(item.key+' (')
+    );
   };
 
   $('ablation-table-body').innerHTML=ablations.length
     ? ablations.map(row=>{
       const info=getAblationInfo(row.Method);
+
       return `
         <tr>
           <td>${esc(info?info.label:row.Method)}</td>
@@ -1064,8 +1645,9 @@ function renderEvaluation() {
     : '<tr><td colspan="5">Data ablation tidak tersedia.</td></tr>';
 }
 
+/* MEMINTA REKOMENDASI KE BACKEND */
 async function getRecommendations() {
-  if(!selected.size)return;
+  if(!selected.size) return;
 
   const button=$('recommend');
   button.disabled=true;
@@ -1084,19 +1666,26 @@ async function getRecommendations() {
     renderRecommendations(data);
 
     if(data.ignored_track_ids?.length) {
-      alert(`Ada ${data.ignored_track_ids.length} ID lagu yang tidak dikenali dan diabaikan.`);
+      alert(
+        `Ada ${data.ignored_track_ids.length} ID lagu yang tidak dikenali dan diabaikan.`
+      );
     }
+
   } catch(error) {
     $('selection-view').classList.remove('hidden');
+
     alert(`Rekomendasi gagal dibuat: ${error.message}`);
+
     $('recommendation-sections').classList.add('hidden');
     $('calculation-details').classList.add('hidden');
+
   } finally {
     button.disabled=selected.size===0;
     button.textContent='Get recommendations';
   }
 }
 
+/* INISIALISASI APLIKASI */
 async function init() {
   searchTracks();
 
@@ -1107,16 +1696,22 @@ async function init() {
     $('param-w').textContent=appConfig.best.w;
     $('param-phi').textContent=appConfig.best.phi;
 
-    $('model-meta').textContent=`${appConfig.model.diffusion_depth}-hop diffusion · α=${appConfig.model.alpha} · ${appConfig.model.eigenpairs} eigenpair · ${appConfig.n_interactions.toLocaleString('id-ID')} interaksi unik training`;
+    $('model-meta').textContent=
+      `${appConfig.model.diffusion_depth}-hop diffusion · α=${appConfig.model.alpha} · ${appConfig.model.eigenpairs} eigenpair · ${appConfig.n_interactions.toLocaleString('id-ID')} interaksi unik training`;
 
     drawFilterChart();
     renderEvaluation();
+
   } catch(error) {
-    $('model-meta').textContent=`Informasi model tidak dapat dimuat: ${error.message}`;
-    $('evaluation-status').textContent=`Evaluasi tidak dapat dimuat: ${error.message}`;
+    $('model-meta').textContent=
+      `Informasi model tidak dapat dimuat: ${error.message}`;
+
+    $('evaluation-status').textContent=
+      `Evaluasi tidak dapat dimuat: ${error.message}`;
   }
 }
 
+/* EVENT LISTENERS */
 $('query').addEventListener('input',()=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(searchTracks,220);
@@ -1125,12 +1720,13 @@ $('query').addEventListener('input',()=>{
 $('search-button').addEventListener('click',searchTracks);
 
 $('query').addEventListener('keydown',event=>{
-  if(event.key==='Enter')searchTracks();
+  if(event.key==='Enter') searchTracks();
 });
 
 $('back-to-selection').addEventListener('click',()=>{
   $('results-view').classList.add('hidden');
   $('selection-view').classList.remove('hidden');
+
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
