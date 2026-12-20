@@ -50,6 +50,17 @@ input[type=search],input[type=text],select{width:100%;padding:12px 14px;border:1
 input::placeholder{color:#9A8B7D}
 .searchbar button,.primary{border:0;border-radius:8px;padding:12px 19px;background:var(--caput);color:#FFF9F0;font-weight:700;cursor:pointer;transition:background .16s ease,transform .16s ease}
 .searchbar button:hover,.primary:hover{background:#4D191D}
+.catalog-sort{margin-top:10px;display:grid;grid-template-columns:auto minmax(150px,1fr);align-items:center;gap:10px}
+.catalog-sort label{font-size:12px;font-weight:700;color:var(--coffee)}
+.component-rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.component-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:13px;background:#FFFAF3}
+.component-card h3{font-size:14px;color:var(--coffee);margin:0 0 3px}
+.component-card p{font-size:10px;color:var(--muted);margin:0 0 8px}
+.component-card ol{padding-left:22px;margin:0}
+.component-card li{font-size:11px;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.component-card li:last-child{border-bottom:0}
+.component-card li span{display:block;color:var(--muted);font-size:10px}
+@media(max-width:760px){.component-rankings{grid-template-columns:1fr}.catalog-sort{grid-template-columns:1fr;gap:5px}}
 .searchbar button:active,.primary:active{transform:translateY(1px)}
 .track-list{list-style:none;padding:0;margin:13px 0 0;max-height:440px;overflow:auto}
 .track-list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
@@ -138,6 +149,7 @@ input::placeholder{color:#9A8B7D}
       <section class="panel search-panel">
         <div class="panel-head"><h2>Search songs</h2><span class="count">Katalog lagu</span></div>
         <div class="searchbar"><input id="query" type="search" placeholder="Cari judul lagu atau artis..." aria-label="Cari lagu"><button id="search-button" type="button">Search</button></div>
+        <div class="catalog-sort"><label for="catalog-sort">Urutkan katalog</label><select id="catalog-sort"><option value="popular">Paling populer</option><option value="unpopular">Paling tidak populer</option></select></div>
         <ul class="track-list" id="search-results"><li class="empty">Memuat katalog lagu...</li></ul>
       </section>
       <section class="panel playlist-panel">
@@ -157,6 +169,15 @@ input::placeholder{color:#9A8B7D}
     <section class="panel result-panel"><div class="panel-head"><h2>Recommended for you</h2><span class="count" id="result-count">0 lagu</span></div>
       <div class="empty hidden" id="result-empty">Tidak ada kandidat rekomendasi.</div>
       <ol id="recommendations" class="result-list"></ol>
+      <section class="details hidden" id="component-ranking-section">
+        <h3 style="margin:0 0 5px;color:var(--caput)">Perbandingan ranking setiap filter</h3>
+        <p class="small">Setiap daftar mengurutkan kandidat yang sama berdasarkan skor LP, BP, atau skor gabungan. Lagu yang dipilih sebagai input tidak disertakan.</p>
+        <div class="component-rankings">
+          <div class="component-card"><h3>Low-pass (LP)</h3><p>Urutan berdasarkan skor LP tertinggi.</p><ol id="lp-ranking"></ol></div>
+          <div class="component-card"><h3>Band-pass (BP)</h3><p>Urutan berdasarkan skor BP tertinggi.</p><ol id="bp-ranking"></ol></div>
+          <div class="component-card"><h3>Fusion GSPRec</h3><p>Urutan berdasarkan skor gabungan.</p><ol id="fusion-ranking"></ol></div>
+        </div>
+      </section>
       <div class="details hidden" id="calculation-details"><details><summary>Lihat proses perhitungan GSPRec</summary><p class="small">Rincian berikut menampilkan bagaimana sinyal input diproses oleh filter Band-Pass dan Low-Pass, lalu digabungkan menjadi skor akhir.</p>
         <div class="detail-grid"><div class="mini-panel"><h3>Band-pass</h3><div id="input-summary" class="small"></div><div class="formula math-formula" style="margin-top:8px" aria-label="P sama dengan x kali D sub i pangkat minus setengah kali U sub i"><i>P</i> = <i>x</i> <i>D</i><sub>i</sub><sup>−1/2</sup> <i>U</i><sub>i</sub></div><div class="formula math-formula" style="margin-top:5px" aria-label="P aksen sama dengan P dikalikan g sub BP dari lambda"><i>P</i>′ = <i>P</i> ⊙ <i>g</i><sub>BP</sub>(λ)</div><div class="chart-wrap"><div class="chart-title">Koordinat spektral</div><div class="chart-sub">Sebelum dan sesudah filter.</div><svg id="coefficient-chart" class="chart" viewBox="0 0 560 190" role="img" aria-label="Koordinat spektral sebelum dan sesudah band-pass"></svg><div class="legend"><span><i class="dot"></i>Sebelum filter</span><span><i class="dot gold"></i>Sesudah filter</span></div></div></div>
         <div class="mini-panel"><h3>Low-pass</h3><div class="formula math-formula" aria-label="c sub new sama dengan X tilde sub u dikalikan x dibagi akar n lagu dipilih"><i>c</i><sub>new</sub> = X̃<sub>u</sub> × <span class="fraction"><span><i>x</i></span><span>√<i>n</i><sub>dipilih</sub></span></span></div><p class="small">Lima pengguna training dengan skor fold-in tertinggi:</p><div id="similar-users"></div><p class="small">Indeks yang ditampilkan merupakan indeks internal model.</p></div></div>
@@ -288,7 +309,8 @@ function drawFilterChart() {
 async function searchTracks() {
   const q=$('query').value;
   try {
-    const tracks=await api(`/api/tracks?q=${encodeURIComponent(q)}&limit=20`);
+    const sort=$('catalog-sort').value;
+    const tracks=await api(`/api/tracks?q=${encodeURIComponent(q)}&limit=20&sort=${sort}`);
     if (!Array.isArray(tracks)) throw new Error('Respons katalog tidak berbentuk daftar lagu.');
     trackCache.clear();
     tracks.forEach(track=>trackCache.set(String(track.id),track));
@@ -329,7 +351,7 @@ function renderRecommendations(data) {
   const items=data.items || [];
   $('result-empty').classList.toggle('hidden',items.length>0);
   $('result-empty').textContent=items.length?'':'Tidak ada kandidat rekomendasi.';
-  if(!items.length){$('recommendations').innerHTML='';$('calculation-details').classList.add('hidden');return;}
+  if(!items.length){$('recommendations').innerHTML='';$('calculation-details').classList.add('hidden');$('component-ranking-section').classList.add('hidden');return;}
   const min=Math.min(...items.map(item=>item.score));
   const max=Math.max(...items.map(item=>item.score));
   $('recommendations').innerHTML=items.map(item=>{
@@ -342,9 +364,22 @@ function renderRecommendations(data) {
   $('result-subtitle').textContent=`Berdasarkan ${selected.size} lagu pilihanmu menggunakan GSPRec.`;
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
+  renderComponentRankings(data.rankings || {});
+  $('component-ranking-section').classList.remove('hidden');
   renderCalculation(data.calculation);
   $('calculation-details').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderComponentRankings(rankings) {
+  const renderList = (elementId, items) => {
+    $(elementId).innerHTML = (items || []).map(item =>
+      `<li>${esc(item.name)}<span>${esc(item.artist || `ID ${item.id}`)} · skor ${fmt(item.score, 5)}</span></li>`
+    ).join('') || '<li>Tidak ada kandidat.</li>';
+  };
+  renderList('lp-ranking', rankings.low_pass);
+  renderList('bp-ranking', rankings.band_pass);
+  renderList('fusion-ranking', rankings.fusion);
 }
 
 function renderCalculation(calc) {
@@ -434,7 +469,7 @@ async function getRecommendations() {
   } catch(error) {
     $('selection-view').classList.remove('hidden');
     alert(`Rekomendasi gagal dibuat: ${error.message}`);
-    $('recommendations').innerHTML='';$('calculation-details').classList.add('hidden');
+    $('recommendations').innerHTML='';$('calculation-details').classList.add('hidden');$('component-ranking-section').classList.add('hidden');
   } finally {button.disabled=selected.size===0;button.textContent='Get recommendations';}
 }
 
@@ -457,6 +492,7 @@ async function init() {
 }
 
 $('query').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchTracks,220);});
+$('catalog-sort').addEventListener('change',searchTracks);
 $('search-button').addEventListener('click',searchTracks);
 $('query').addEventListener('keydown',event=>{if(event.key==='Enter')searchTracks();});
 $('back-to-selection').addEventListener('click',()=>{$('results-view').classList.add('hidden');$('selection-view').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
