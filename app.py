@@ -134,21 +134,38 @@ def recommend(liked_cols: list[int], k: int) -> dict[str, Any]:
     f_lp = ((x_b @ U) @ U_item.T) * sqrt_di
 
     # Fixed fusion weight selected during validation tuning.
-    final_scores = BEST_PHI * f_bp + (1.0 - BEST_PHI) * f_lp
-    final_scores = np.asarray(final_scores, dtype=np.float32)
-    final_scores[unique_cols] = -np.inf
+    final_scores = np.asarray(BEST_PHI * f_bp + (1.0 - BEST_PHI) * f_lp, dtype=np.float32)
+    bp_scores = np.asarray(f_bp, dtype=np.float32).copy()
+    lp_scores = np.asarray(f_lp, dtype=np.float32).copy()
+    for scores in (final_scores, bp_scores, lp_scores):
+        scores[unique_cols] = -np.inf
 
     candidate_count = n_items - len(unique_cols)
     k_eff = min(max(1, int(k)), candidate_count)
-    ranked_cols = np.argsort(final_scores)[::-1][:k_eff]
 
+    def make_ranking(scores: np.ndarray) -> list[dict[str, Any]]:
+        ranked = np.argsort(scores)[::-1][:k_eff]
+        result = []
+        for rank, col in enumerate(ranked, start=1):
+            item = card(int(col), float(scores[col]))
+            item["rank"] = rank
+            result.append(item)
+        return result
+
+    ranked_cols = np.argsort(final_scores)[::-1][:k_eff]
     recommendations = []
     for rank, col in enumerate(ranked_cols, start=1):
         item = card(int(col), float(final_scores[col]))
         item["rank"] = rank
-        item["bp_score"] = float(f_bp[col])
-        item["lp_score"] = float(f_lp[col])
+        item["bp_score"] = float(bp_scores[col])
+        item["lp_score"] = float(lp_scores[col])
         recommendations.append(item)
+
+    component_rankings = {
+        "low_pass": make_ranking(lp_scores),
+        "band_pass": make_ranking(bp_scores),
+        "fusion": make_ranking(final_scores),
+    }
 
     # Show five strongest training-user matches used by the low-pass fold-in.
     similar_rows = np.argsort(c_new)[::-1][: min(5, n_users)]
@@ -172,6 +189,7 @@ def recommend(liked_cols: list[int], k: int) -> dict[str, Any]:
     selected_tracks = [card(col) for col in unique_cols]
     return {
         "items": recommendations,
+        "rankings": component_rankings,
         "selected_tracks": selected_tracks,
         "calculation": {
             "input": {
@@ -262,14 +280,17 @@ def get_config() -> dict[str, Any]:
 
 
 @app.get("/api/tracks")
-def search_tracks(q: str = "", limit: int = 20) -> list[dict[str, Any]]:
+def search_tracks(q: str = "", limit: int = 20, sort: str = "popular") -> list[dict[str, Any]]:
     limit = min(max(int(limit), 1), 50)
     query = q.strip().lower()
+    if sort not in {"popular", "unpopular"}:
+        raise HTTPException(status_code=400, detail="Sort harus popular atau unpopular.")
+    ordered_cols = by_popularity if sort == "popular" else np.argsort(d_i, kind="stable")
     if not query:
-        return [card(int(col)) for col in by_popularity[:limit]]
+        return [card(int(col)) for col in ordered_cols[:limit]]
 
     hits: list[dict[str, Any]] = []
-    for col in by_popularity:
+    for col in ordered_cols:
         track_id = int(track_ids[col])
         metadata = names[track_id]
         if (
