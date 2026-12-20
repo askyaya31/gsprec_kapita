@@ -384,7 +384,7 @@ function renderComponentRankings(rankings) {
 
 function renderCalculation(calc) {
   if(!calc)return;
-  $('input-summary').textContent=`Sinyal input memiliki ${calc.input.selected_count} nilai aktif dari ${calc.input.vector_length} posisi lagu. Indeks kolom aktif: ${calc.input.nonzero_positions.join(', ')}.`;
+  $('input-summary').textContent=`Sinyal input pengguna memiliki ${calc.input.selected_count} lagu dengan nilai interaksi dari total ${calc.input.vector_length} lagu.`;
   drawLineChart($('coefficient-chart'),[
     {values:calc.spectrum.coefficients_before_filter,color:'#C4934F'},
     {values:calc.spectrum.coefficients_after_filter,color:'#632024'}
