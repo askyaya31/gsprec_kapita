@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -134,15 +135,6 @@ input::placeholder{color:#9A8B7D}
   color:var(--muted);
   font-size:11px;
 }
-.rec-count{
-  flex:none;
-  font-size:10px;
-  font-weight:700;
-  color:var(--coffee);
-  background:var(--soft);
-  border-radius:6px;
-  padding:5px 8px;
-}
 .recommendation-list{
   list-style:none;
   padding:0 16px;
@@ -237,6 +229,7 @@ input::placeholder{color:#9A8B7D}
 .component-card ol{padding-left:22px;margin:0}
 .component-card li{font-size:11px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .component-card li:last-child{border-bottom:0}
+.component-card li span{display:block;color:var(--muted);font-size:10px}
 
 .info-panel{max-width:900px;margin:20px auto 0;background:rgba(255,252,246,.62);box-shadow:none}
 .info-panel p{margin:10px 0 0}
@@ -703,12 +696,9 @@ function renderSelected() {
   $('recommend').disabled=selected.size===0;
 }
 
-function renderRecommendationList(elementId, countId, items) {
+function renderRecommendationList(elementId, items) {
   const list=$(elementId);
-  const count=$(countId);
   const songs=items || [];
-
-  count.textContent=`${songs.length} lagu`;
 
   if(!songs.length) {
     list.innerHTML='<li class="empty">Tidak ada kandidat rekomendasi.</li>';
@@ -758,9 +748,9 @@ function renderRecommendations(data) {
   $('result-empty').classList.add('hidden');
   $('recommendation-sections').classList.remove('hidden');
 
-  renderRecommendationList('fusion-recommendations','fusion-count',fusion);
-  renderRecommendationList('lp-recommendations','lp-count',lowPass);
-  renderRecommendationList('bp-recommendations','bp-count',bandPass);
+  renderRecommendationList('fusion-recommendations',fusion);
+  renderRecommendationList('lp-recommendations',lowPass);
+  renderRecommendationList('bp-recommendations',bandPass);
 
   $('result-count').textContent=`${fusion.length} lagu`;
 
