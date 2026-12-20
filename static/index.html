@@ -180,15 +180,112 @@ input::placeholder{color:#9A8B7D}
 
 .details{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
 .details summary,.info-panel summary{font-weight:700;cursor:pointer;color:var(--caput)}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.mini-panel{border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0;background:#FFFAF3}
-.mini-panel h3{margin:0 0 8px;font-size:13px;color:var(--coffee)}
-.formula{background:#F1E6D8;padding:9px;border-radius:6px;font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
-.math-formula{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:17px;line-height:1.65;text-align:center;color:var(--ink);overflow-x:auto;white-space:nowrap}
+
+.detail-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  margin-top:16px;
+}
+
+.calculation-step{
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:18px;
+  min-width:0;
+  background:#FFFAF3;
+}
+
+.calculation-step-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.step-number{
+  width:34px;
+  height:34px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  background:#EEDDD0;
+  color:var(--caput);
+  font-size:12px;
+  font-weight:800;
+}
+
+.step-heading h3{
+  margin:0;
+  font:600 19px/1.25 "Playfair Display",Georgia,serif;
+  color:var(--caput);
+}
+
+.step-heading p{
+  margin:3px 0 0;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.calculation-content{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:13px;
+}
+
+.calculation-block{
+  min-width:0;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#FFFCF6;
+}
+
+.calculation-block h4{
+  margin:0 0 9px;
+  font-size:12px;
+  color:var(--coffee);
+}
+
+.calculation-result{margin-top:0}
+.calculation-result h4{margin-bottom:5px}
+
+.calculation-note{
+  margin:8px 0 0;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.formula{
+  background:#F1E6D8;
+  padding:11px;
+  border-radius:6px;
+  overflow-x:auto;
+}
+
+.math-formula{
+  font-family:"Cambria Math",Cambria,Georgia,serif;
+  font-size:17px;
+  line-height:1.65;
+  text-align:center;
+  color:var(--ink);
+  overflow-x:auto;
+  white-space:nowrap;
+}
 .math-formula i{font-style:italic}
 .math-formula sub{font-size:.72em;vertical-align:-.35em}
 .math-formula sup{font-size:.72em;vertical-align:.55em}
-.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;margin:0 3px}
+.fraction{
+  display:inline-flex;
+  vertical-align:middle;
+  flex-direction:column;
+  text-align:center;
+  line-height:1.12;
+  margin:0 3px;
+}
 .fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 5px 2px}
 .fraction>span:last-child{padding-top:2px;font-size:.88em}
 
@@ -206,30 +303,7 @@ input::placeholder{color:#9A8B7D}
 .data-table th:first-child,.data-table td:first-child{text-align:left}
 .table-scroll{overflow:auto}
 .similar-user{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
-
-.ranking-details{
-  margin-top:18px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#FFFAF3;
-  overflow:hidden;
-}
-.ranking-details summary{
-  padding:13px 14px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--caput);
-  cursor:pointer;
-}
-.ranking-details-content{padding:0 14px 14px}
-.component-rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.component-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:13px;background:#FFFCF6}
-.component-card h3{font-size:14px;color:var(--coffee);margin:0 0 3px}
-.component-card p{font-size:10px;color:var(--muted);margin:0 0 8px}
-.component-card ol{padding-left:22px;margin:0}
-.component-card li{font-size:11px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.component-card li:last-child{border-bottom:0}
-.component-card li span{display:block;color:var(--muted);font-size:10px}
+.score-highlight{color:var(--caput);font-weight:700}
 
 .info-panel{max-width:900px;margin:20px auto 0;background:rgba(255,252,246,.62);box-shadow:none}
 .info-panel p{margin:10px 0 0}
@@ -247,14 +321,10 @@ input::placeholder{color:#9A8B7D}
   .layout{grid-template-columns:1fr}
   .wrap{padding:22px 16px 44px}
   .topbar{margin-bottom:34px}
-  .detail-grid{grid-template-columns:1fr}
 }
 @media(max-width:900px){
   .result-hero{padding:0}
   .result-hero .back-button{position:static;transform:none;margin-top:18px}
-}
-@media(max-width:760px){
-  .component-rankings{grid-template-columns:1fr}
 }
 @media(max-width:480px){
   .wrap{padding-left:13px;padding-right:13px}
@@ -270,6 +340,9 @@ input::placeholder{color:#9A8B7D}
   .param{padding:10px 0}
   .param+.param{border-left:0;border-top:1px solid var(--line)}
   .hero h1{font-size:42px}
+  .calculation-step{padding:13px}
+  .calculation-block{padding:10px}
+  .calculation-step-head{align-items:flex-start}
 }
 </style>
 </head>
@@ -382,85 +455,181 @@ input::placeholder{color:#9A8B7D}
       <div class="details hidden" id="calculation-details">
         <details>
           <summary>Lihat proses perhitungan GSPRec</summary>
-          <p class="small">Rincian berikut menampilkan bagaimana sinyal input diproses oleh filter Band-Pass dan Low-Pass, lalu digabungkan menjadi skor akhir.</p>
+          <p class="small">
+            Rincian berikut menunjukkan proses pengolahan sinyal menggunakan
+            Band-Pass dan Low-Pass hingga menghasilkan skor rekomendasi akhir.
+          </p>
 
           <div class="detail-grid">
-            <div class="mini-panel">
-              <h3>Band-pass</h3>
-              <div id="input-summary" class="small"></div>
-              <div class="formula math-formula" style="margin-top:8px" aria-label="P sama dengan x kali D sub i pangkat minus setengah kali U sub i">
-                <i>P</i> = <i>x</i> <i>D</i><sub>i</sub><sup>−1/2</sup> <i>U</i><sub>i</sub>
-              </div>
-              <div class="formula math-formula" style="margin-top:5px" aria-label="P aksen sama dengan P dikalikan g sub BP dari lambda">
-                <i>P</i>′ = <i>P</i> ⊙ <i>g</i><sub>BP</sub>(λ)
-              </div>
-              <div class="chart-wrap">
-                <div class="chart-title">Koordinat spektral</div>
-                <div class="chart-sub">Sebelum dan sesudah filter.</div>
-                <svg id="coefficient-chart" class="chart" viewBox="0 0 560 190" role="img" aria-label="Koordinat spektral sebelum dan sesudah band-pass"></svg>
-                <div class="legend">
-                  <span><i class="dot"></i>Sebelum filter</span>
-                  <span><i class="dot gold"></i>Sesudah filter</span>
+
+            <!-- BAND-PASS -->
+            <section class="calculation-step">
+              <div class="calculation-step-head">
+                <span class="step-number">01</span>
+                <div class="step-heading">
+                  <h3>Band-Pass Filtering</h3>
+                  <p>Pemrosesan preferensi spesifik pengguna.</p>
                 </div>
               </div>
-            </div>
 
-            <div class="mini-panel">
-              <h3>Low-pass</h3>
-              <div class="formula math-formula" aria-label="c sub new sama dengan X tilde sub u dikalikan x dibagi akar n lagu dipilih">
-                <i>c</i><sub>new</sub> = X̃<sub>u</sub> × <span class="fraction"><span><i>x</i></span><span>√<i>n</i><sub>dipilih</sub></span></span>
+              <div class="calculation-content">
+                <div class="calculation-block">
+                  <h4>Ringkasan sinyal input</h4>
+                  <div id="input-summary" class="small"></div>
+                </div>
+
+                <div class="calculation-block">
+                  <h4>Persamaan Band-Pass</h4>
+                  <div class="formula math-formula">
+                    <i>P</i> = <i>x</i> <i>D</i><sub>i</sub><sup>−1/2</sup>
+                    <i>U</i><sub>i</sub>
+                  </div>
+                  <div class="formula math-formula" style="margin-top:8px">
+                    <i>P</i>′ = <i>P</i> ⊙ <i>g</i><sub>BP</sub>(λ)
+                  </div>
+                  <p class="calculation-note">
+                    Sinyal input ditransformasikan ke domain spektral,
+                    kemudian difilter menggunakan respons Band-Pass.
+                  </p>
+                </div>
+
+                <div class="calculation-block">
+                  <h4>Hasil transformasi dan filtering</h4>
+                  <div class="chart-sub">Koefisien sebelum dan sesudah filter.</div>
+                  <div class="chart-wrap">
+                    <svg id="coefficient-chart" class="chart"
+                      viewBox="0 0 560 190"
+                      role="img"
+                      aria-label="Koefisien spektral Band-Pass"></svg>
+                    <div class="legend">
+                      <span><i class="dot"></i>Sebelum filter</span>
+                      <span><i class="dot gold"></i>Sesudah filter</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calculation-block calculation-result">
+                  <h4>Hasil skor Band-Pass</h4>
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Lagu</th><th>Skor BP</th></tr>
+                      </thead>
+                      <tbody id="bp-score-body"></tbody>
+                    </table>
+                  </div>
+                  <p class="calculation-note">
+                    Skor menunjukkan tingkat kesesuaian setiap lagu berdasarkan
+                    preferensi spesifik pengguna.
+                  </p>
+                </div>
               </div>
-              <p class="small">Lima pengguna training dengan skor fold-in tertinggi:</p>
-              <div id="similar-users"></div>
-              <p class="small">Indeks yang ditampilkan merupakan indeks internal model.</p>
-            </div>
+            </section>
+
+            <!-- LOW-PASS -->
+            <section class="calculation-step">
+              <div class="calculation-step-head">
+                <span class="step-number">02</span>
+                <div class="step-heading">
+                  <h3>Low-Pass Filtering</h3>
+                  <p>Pemrosesan preferensi umum pengguna.</p>
+                </div>
+              </div>
+
+              <div class="calculation-content">
+                <div class="calculation-block">
+                  <h4>Persamaan Low-Pass</h4>
+                  <div class="formula math-formula">
+                    <i>c</i><sub>new</sub> =
+                    X̃<sub>u</sub> ×
+                    <span class="fraction">
+                      <span><i>x</i></span>
+                      <span>√<i>n</i><sub>dipilih</sub></span>
+                    </span>
+                  </div>
+                  <p class="calculation-note">
+                    Sinyal pengguna diproses untuk memperoleh representasi
+                    preferensi umum berdasarkan interaksi pengguna lain.
+                  </p>
+                </div>
+
+                <div class="calculation-block">
+                  <h4>Pengguna dengan kemiripan tertinggi</h4>
+                  <p class="small">
+                    Lima pengguna training dengan skor fold-in tertinggi:
+                  </p>
+                  <div id="similar-users"></div>
+                  <p class="calculation-note">
+                    Indeks yang ditampilkan merupakan indeks internal model.
+                  </p>
+                </div>
+
+                <div class="calculation-block calculation-result">
+                  <h4>Hasil skor Low-Pass</h4>
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Lagu</th><th>Skor LP</th></tr>
+                      </thead>
+                      <tbody id="lp-score-body"></tbody>
+                    </table>
+                  </div>
+                  <p class="calculation-note">
+                    Skor menunjukkan tingkat kesesuaian setiap lagu berdasarkan
+                    pola preferensi umum.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- FUSION -->
+            <section class="calculation-step">
+              <div class="calculation-step-head">
+                <span class="step-number">03</span>
+                <div class="step-heading">
+                  <h3>Penggabungan Skor (Fusion)</h3>
+                  <p>Menggabungkan hasil Band-Pass dan Low-Pass.</p>
+                </div>
+              </div>
+
+              <div class="calculation-content">
+                <div class="calculation-block">
+                  <h4>Persamaan Fusion</h4>
+                  <div class="formula math-formula">
+                    <i>Y</i> = φ × <i>F</i><sub>BP</sub>
+                    + (1 − φ) × <i>F</i><sub>LP</sub>
+                  </div>
+                  <p class="calculation-note">
+                    Kedua skor dikombinasikan menggunakan bobot φ untuk
+                    memperoleh skor akhir setiap kandidat lagu.
+                  </p>
+                </div>
+
+                <div class="calculation-block calculation-result">
+                  <h4>Hasil perhitungan akhir</h4>
+                  <div class="table-scroll">
+                    <table class="data-table" id="score-table">
+                      <thead>
+                        <tr>
+                          <th>Rank</th>
+                          <th>Lagu</th>
+                          <th>BP</th>
+                          <th>LP</th>
+                          <th>Skor akhir</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <p class="calculation-note">
+                    Lagu input dikeluarkan dari kandidat. Lagu lainnya
+                    diurutkan berdasarkan skor Fusion tertinggi.
+                  </p>
+                </div>
+              </div>
+            </section>
+
           </div>
-
-          <div class="mini-panel" style="margin-top:12px">
-            <h3>Penggabungan skor dan ranking</h3>
-            <div class="formula math-formula" aria-label="Y sama dengan phi kali F sub BP ditambah satu dikurangi phi kali F sub LP">
-              <i>Y</i> = φ × <i>F</i><sub>BP</sub> + (1 − φ) × <i>F</i><sub>LP</sub>
-            </div>
-            <div class="table-scroll">
-              <table class="data-table" id="score-table">
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Lagu</th>
-                    <th>BP</th>
-                    <th>LP</th>
-                    <th>Skor akhir</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p class="small">Lagu input dikeluarkan dari kandidat, kemudian lagu lain diurutkan berdasarkan skor akhir.</p>
-          </div>
-
-          <details class="ranking-details">
-            <summary>Perbandingan ranking setiap filter</summary>
-            <div class="ranking-details-content">
-              <p class="small">Perbandingan urutan kandidat yang sama berdasarkan skor Low-Pass, Band-Pass, dan hasil gabungan GSPRec.</p>
-              <div class="component-rankings">
-                <div class="component-card">
-                  <h3>Low-pass (LP)</h3>
-                  <p>Urutan berdasarkan skor LP tertinggi.</p>
-                  <ol id="lp-ranking"></ol>
-                </div>
-                <div class="component-card">
-                  <h3>Band-pass (BP)</h3>
-                  <p>Urutan berdasarkan skor BP tertinggi.</p>
-                  <ol id="bp-ranking"></ol>
-                </div>
-                <div class="component-card">
-                  <h3>Fusion GSPRec</h3>
-                  <p>Urutan berdasarkan skor gabungan.</p>
-                  <ol id="fusion-ranking"></ol>
-                </div>
-              </div>
-            </div>
-          </details>
         </details>
       </div>
     </section>
@@ -764,8 +933,6 @@ function renderRecommendations(data) {
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
 
-  renderComponentRankings(rankings);
-
   if(data.calculation) {
     renderCalculation(data.calculation);
     $('calculation-details').classList.remove('hidden');
@@ -776,49 +943,61 @@ function renderRecommendations(data) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function renderComponentRankings(rankings) {
-  const renderList=(elementId,items)=>{
-    $(elementId).innerHTML=(items||[]).map(item=>`
-      <li>
-        ${esc(item.name)}
-        <span>${esc(item.artist || `ID ${item.id}`)} · skor ${fmt(item.score,5)}</span>
-      </li>
-    `).join('') || '<li>Tidak ada kandidat.</li>';
-  };
-
-  renderList('lp-ranking',rankings.low_pass);
-  renderList('bp-ranking',rankings.band_pass);
-  renderList('fusion-ranking',rankings.fusion);
-}
-
 function renderCalculation(calc) {
   if(!calc)return;
 
-  $('input-summary').textContent=`Sinyal input pengguna memiliki ${calc.input.selected_count} lagu dengan nilai interaksi dari total ${calc.input.vector_length} lagu.`;
+  const items=calc.fusion?.items || [];
+
+  $('input-summary').textContent=
+    `Sinyal input pengguna memiliki ${calc.input.selected_count} lagu dengan nilai interaksi dari total ${calc.input.vector_length} lagu.`;
 
   drawLineChart($('coefficient-chart'),[
-    {values:calc.spectrum.coefficients_before_filter,color:'#C4934F'},
-    {values:calc.spectrum.coefficients_after_filter,color:'#632024'}
+    {
+      values:calc.spectrum.coefficients_before_filter,
+      color:'#C4934F'
+    },
+    {
+      values:calc.spectrum.coefficients_after_filter,
+      color:'#632024'
+    }
   ],'Indeks eigenpair','Koefisien');
 
-  $('similar-users').innerHTML=calc.low_pass.similar_users.map(user=>`
-    <div class="similar-user">
-      <span>${esc(user.label)}</span>
-      <b>${fmt(user.similarity_score,6)}</b>
-    </div>
-  `).join('');
+  $('similar-users').innerHTML=(calc.low_pass?.similar_users || [])
+    .map(user=>`
+      <div class="similar-user">
+        <span>${esc(user.label)}</span>
+        <b>${fmt(user.similarity_score,6)}</b>
+      </div>
+    `).join('') || '<p class="small">Data pengguna tidak tersedia.</p>';
+
+  $('bp-score-body').innerHTML=items.map(item=>`
+    <tr>
+      <td>${esc(item.name)}</td>
+      <td>${fmt(item.bp_score,6)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="2">Data tidak tersedia.</td></tr>';
+
+  $('lp-score-body').innerHTML=items.map(item=>`
+    <tr>
+      <td>${esc(item.name)}</td>
+      <td>${fmt(item.lp_score,6)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="2">Data tidak tersedia.</td></tr>';
 
   const tbody=$('score-table').querySelector('tbody');
 
-  tbody.innerHTML=calc.fusion.items.map(item=>`
+  tbody.innerHTML=items.map(item=>`
     <tr>
       <td>${item.rank}</td>
-      <td>${esc(item.name)}<div class="small">${esc(item.artist)}</div></td>
+      <td>
+        ${esc(item.name)}
+        <div class="small">${esc(item.artist)}</div>
+      </td>
       <td>${fmt(item.bp_score,6)}</td>
       <td>${fmt(item.lp_score,6)}</td>
-      <td><b>${fmt(item.final_score,6)}</b></td>
+      <td><b class="score-highlight">${fmt(item.final_score,6)}</b></td>
     </tr>
-  `).join('');
+  `).join('') || '<tr><td colspan="5">Data tidak tersedia.</td></tr>';
 }
 
 function renderEvaluation() {
