@@ -251,8 +251,6 @@ input::placeholder{color:#9A8B7D}
   text-align:center;
 }
 
-.playlist-name{margin:0 0 12px}
-
 .playlist-panel input[type=text],.playlist-panel select{
   background:var(--input);
   border-color:#D5C0A6;
@@ -815,8 +813,6 @@ input::placeholder{color:#9A8B7D}
           <span class="count" id="selected-count">0 lagu</span>
         </div>
 
-        <input class="playlist-name" id="playlist-name" type="text" placeholder="Nama playlist (opsional)" aria-label="Nama playlist">
-
         <div id="selected-empty" class="selected-empty">
           Belum ada lagu dipilih.<br>
           Tambahkan lagu dari hasil pencarian.
@@ -1092,7 +1088,7 @@ input::placeholder{color:#9A8B7D}
   </main>
 
   <!-- INFORMASI MODEL -->
-  <section class="panel info-panel" id="model-info">
+  <section class="panel info-panel hidden" id="model-info">
     <details>
       <summary>Informasi model</summary>
 
@@ -1130,7 +1126,7 @@ input::placeholder{color:#9A8B7D}
   </section>
 
   <!-- EVALUASI MODEL -->
-  <section class="panel info-panel" id="evaluation-info">
+  <section class="panel info-panel hidden" id="evaluation-info">
     <details>
       <summary>Evaluasi performa model</summary>
 
@@ -1458,6 +1454,9 @@ function renderRecommendations(data) {
     $('result-empty').textContent='Tidak ada kandidat rekomendasi.';
     $('recommendation-sections').classList.add('hidden');
     $('calculation-details').classList.add('hidden');
+
+    $('model-info').classList.add('hidden');
+    $('evaluation-info').classList.add('hidden');
     return;
   }
 
@@ -1470,17 +1469,16 @@ function renderRecommendations(data) {
 
   $('result-count').textContent=`${fusion.length} lagu`;
 
-  const playlistName=$('playlist-name').value.trim();
-
-  $('result-heading').textContent=playlistName
-    ? `Made for ${playlistName}`
-    : 'Your recommendations';
+  $('result-heading').textContent='Your recommendations';
 
   $('result-subtitle').textContent=
     `Berdasarkan ${selected.size} lagu pilihanmu.`;
 
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
+
+  $('model-info').classList.remove('hidden');
+  $('evaluation-info').classList.remove('hidden');
 
   if(data.calculation) {
     renderCalculation(data.calculation);
@@ -1723,9 +1721,14 @@ $('query').addEventListener('keydown',event=>{
   if(event.key==='Enter') searchTracks();
 });
 
+/* KEMBALI KE HALAMAN PEMILIHAN LAGU */
 $('back-to-selection').addEventListener('click',()=>{
   $('results-view').classList.add('hidden');
   $('selection-view').classList.remove('hidden');
+
+  $('model-info').classList.add('hidden');
+  $('evaluation-info').classList.add('hidden');
+  $('calculation-details').classList.add('hidden');
 
   window.scrollTo({top:0,behavior:'smooth'});
 });
