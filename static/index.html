@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,6 +6,7 @@
 <title>GSPRec | Temukan Musik Baru</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
 :root{
   color-scheme:light;
   --bg:#F4EBDD;
@@ -23,20 +23,24 @@
   --soft:#F0E4D5;
   --shadow:0 5px 18px rgba(73,48,34,.045);
 }
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",Arial,sans-serif}
 button,input,select{font:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
 .wrap{max-width:1160px;margin:0 auto;padding:28px 30px 64px}
+
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:54px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-name{font:700 24px/1 "Playfair Display",Georgia,serif;letter-spacing:-.5px;color:var(--caput)}
 .brand-note{font-size:10px;color:var(--coffee);letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+
 .hero{text-align:center;margin:0 auto 38px;max-width:790px}
 .eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--coffee);font-weight:800;margin:0 0 12px}
 .hero h1,.result-hero h1{font:600 clamp(40px,6vw,68px)/1.06 "Playfair Display",Georgia,serif;letter-spacing:-1.5px;color:var(--ink);margin:0 0 12px}
 .hero h1 em,.result-hero h1 em{color:var(--caput);font-weight:500}
 .hero p,.result-hero p{margin:0;color:var(--muted);font-size:14px}
+
 .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:20px;align-items:start}
 .panel{min-width:0;padding:24px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
 .search-panel{background:var(--surface)}
@@ -45,81 +49,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .panel h2{font:600 25px/1.2 "Playfair Display",Georgia,serif;color:var(--ink);margin:0}
 .count{flex:none;font-size:11px;font-weight:700;color:var(--coffee);background:#F0E4D5;border:1px solid #E4D3BD;border-radius:7px;padding:5px 9px}
 .playlist-panel .count{background:rgba(255,252,246,.55);border-color:rgba(111,77,56,.16)}
+
 .searchbar{display:flex;gap:9px}
 .searchbar input{min-width:0;flex:1}
 input[type=search],input[type=text],select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--input);color:var(--ink);font:inherit}
 input::placeholder{color:#9A8B7D}
 .searchbar button,.primary{border:0;border-radius:8px;padding:12px 19px;background:var(--caput);color:#FFF9F0;font-weight:700;cursor:pointer;transition:background .16s ease,transform .16s ease}
 .searchbar button:hover,.primary:hover{background:#4D191D}
-.catalog-sort{margin-top:10px;display:grid;grid-template-columns:auto minmax(150px,1fr);align-items:center;gap:10px}
-.catalog-sort label{font-size:12px;font-weight:700;color:var(--coffee)}
-.component-rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.component-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:13px;background:#FFFAF3}
-.component-card h3{font-size:14px;color:var(--coffee);margin:0 0 3px}
-.component-card p{font-size:10px;color:var(--muted);margin:0 0 8px}
-.component-card ol{padding-left:22px;margin:0}
-.component-card li{font-size:11px;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.component-card li:last-child{border-bottom:0}
-
-/* Pilihan metode rekomendasi */
-.recommendation-options{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin:18px 0 22px;
-}
-.recommendation-option{
-  position:relative;
-  min-width:0;
-  padding:16px 13px;
-  text-align:left;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#FFFAF3;
-  color:var(--ink);
-  cursor:pointer;
-  transition:border-color .18s,background .18s;
-}
-.recommendation-option:hover{
-  border-color:var(--line-strong);
-  background:#F8F0E5;
-}
-.recommendation-option.active{
-  border:2px solid var(--caput);
-  background:#F5E9DF;
-  padding:15px 12px;
-}
-.recommendation-top{
-  display:inline-block;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.7px;
-  color:var(--caput);
-  background:#EEDDD0;
-  padding:4px 7px;
-  border-radius:5px;
-  margin-bottom:9px;
-}
-.recommendation-option strong{
-  display:block;
-  font-size:14px;
-  margin-bottom:5px;
-  color:var(--caput);
-}
-.recommendation-option p{
-  font-size:11px;
-  line-height:1.45;
-  color:var(--muted);
-  margin:0;
-}
-@media(max-width:760px){
-  .component-rankings{grid-template-columns:1fr}
-  .catalog-sort{grid-template-columns:1fr;gap:5px}
-}
-@media(max-width:600px){
-  .recommendation-options{grid-template-columns:1fr}
-}
 .searchbar button:active,.primary:active{transform:translateY(1px)}
+
 .track-list{list-style:none;padding:0;margin:13px 0 0;max-height:440px;overflow:auto}
 .track-list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
 .track-art{width:52px;height:52px;flex:none;border-radius:7px;background:#E8D7C2;display:grid;place-items:center;color:var(--coffee);font-size:20px;font-weight:700}
@@ -129,6 +67,7 @@ input::placeholder{color:#9A8B7D}
 .add,.remove{flex:none;border:1px solid #D4C0A8;background:transparent;color:var(--caput);border-radius:7px;width:36px;height:36px;font-size:20px;font-weight:600;cursor:pointer}
 .add:hover,.remove:hover{background:var(--soft)}
 .add:disabled{opacity:.35;cursor:default}
+
 .empty{color:var(--muted);padding:24px 4px;text-align:center}
 .playlist-name{margin:0 0 12px}
 .playlist-panel input[type=text],.playlist-panel select{background:var(--input);border-color:#D5C0A6}
@@ -138,29 +77,115 @@ input::placeholder{color:#9A8B7D}
 .selected-list .track-info strong{font-size:13px}
 .selected-list .track-info span{font-size:11px}
 .selected-empty{border:1px dashed #C7AB8B;border-radius:8px;padding:22px 14px;text-align:center;color:#806E5E;font-size:13px;margin-top:12px;background:rgba(255,252,246,.25)}
+
 .control-row{display:grid;grid-template-columns:1fr;gap:7px;margin-top:20px}
 .control-row label{font-size:12px;font-weight:700;color:var(--coffee)}
 .primary{width:100%;margin-top:16px;padding:14px 18px;letter-spacing:.1px}
 .primary:disabled{opacity:.45;cursor:default}
 .helper{font-size:11px;color:#806E5E;margin:9px 0 0}
 .hidden{display:none!important}
+
 .back-button{border:1px solid var(--line-strong);background:transparent;color:var(--caput);border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}
 .back-button:hover{background:var(--soft)}
 .result-hero{text-align:center;margin:0 auto 28px;position:relative;padding:0 190px}
 .result-hero .back-button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .result-hero h1{font-size:clamp(38px,5.5vw,60px)}
 .result-panel{max-width:900px;margin:0 auto;background:var(--surface)}
-.result-list{list-style:none;padding:0;margin:0}
-.result-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:14px 4px}
-.result-row:last-child{border-bottom:0}
-.rank{width:30px;flex:none;text-align:center;font:600 17px "Playfair Display",Georgia,serif;color:var(--coffee)}
-.result-art{width:54px;height:54px;flex:none;border-radius:7px;background:#E8D7C2;display:grid;place-items:center;font-size:20px;color:var(--coffee)}
-.result-name{flex:1;min-width:0}
-.result-name strong{display:block;font-weight:700;overflow-wrap:anywhere}
-.result-name .small{display:block;color:var(--muted);font-size:12px}
-.score{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.recommendation-section{
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#FFFAF3;
+  margin:0 0 13px;
+  overflow:hidden;
+}
+.recommendation-section.primary-section{
+  border-color:var(--line-strong);
+  background:#FFFCF6;
+}
+.recommendation-section summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:17px 16px;
+  cursor:pointer;
+  list-style:none;
+}
+.recommendation-section summary::-webkit-details-marker{display:none}
+.recommendation-section summary::after{
+  content:"+";
+  font-size:20px;
+  font-weight:500;
+  color:var(--coffee);
+  flex:none;
+}
+.recommendation-section[open] summary::after{content:"−"}
+.recommendation-section.primary-section summary{border-bottom:1px solid var(--line)}
+.rec-heading{min-width:0}
+.rec-heading strong{
+  display:block;
+  font:600 20px/1.25 "Playfair Display",Georgia,serif;
+  color:var(--caput);
+}
+.rec-heading span{
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
+}
+.rec-count{
+  flex:none;
+  font-size:10px;
+  font-weight:700;
+  color:var(--coffee);
+  background:var(--soft);
+  border-radius:6px;
+  padding:5px 8px;
+}
+.recommendation-list{
+  list-style:none;
+  padding:0 16px;
+  margin:0;
+}
+.recommendation-row{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 2px;
+  border-bottom:1px solid var(--line);
+}
+.recommendation-row:last-child{border-bottom:0}
+.recommendation-top{
+  flex:none;
+  min-width:54px;
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.4px;
+  color:var(--caput);
+  background:#EEDDD0;
+  border-radius:5px;
+  padding:6px 7px;
+}
+.recommendation-art{
+  width:46px;
+  height:46px;
+  flex:none;
+  border-radius:7px;
+  background:#E8D7C2;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  color:var(--coffee);
+}
+.recommendation-name{flex:1;min-width:0}
+.recommendation-name strong{display:block;font-weight:700;overflow-wrap:anywhere}
+.recommendation-name span{display:block;color:var(--muted);font-size:12px}
+.recommendation-score{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar-bg{height:4px;background:#EAE1D6;border-radius:5px;margin-top:8px;overflow:hidden}
 .bar{height:100%;background:var(--caput);border-radius:5px}
+
 .details{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
 .details summary,.info-panel summary{font-weight:700;cursor:pointer;color:var(--caput)}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -174,6 +199,7 @@ input::placeholder{color:#9A8B7D}
 .fraction{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.12;margin:0 3px}
 .fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 5px 2px}
 .fraction>span:last-child{padding-top:2px;font-size:.88em}
+
 .chart-wrap{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;background:#FFFCF7}
 .chart-title{font-weight:700;font-size:13px}
 .chart-sub,.small{font-size:11px;color:var(--muted)}
@@ -182,11 +208,36 @@ input::placeholder{color:#9A8B7D}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#C4934F}
 .dot.gold{background:var(--caput)}
+
 .data-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
 .data-table th,.data-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .data-table th:first-child,.data-table td:first-child{text-align:left}
 .table-scroll{overflow:auto}
 .similar-user{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+
+.ranking-details{
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#FFFAF3;
+  overflow:hidden;
+}
+.ranking-details summary{
+  padding:13px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--caput);
+  cursor:pointer;
+}
+.ranking-details-content{padding:0 14px 14px}
+.component-rankings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.component-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:13px;background:#FFFCF6}
+.component-card h3{font-size:14px;color:var(--coffee);margin:0 0 3px}
+.component-card p{font-size:10px;color:var(--muted);margin:0 0 8px}
+.component-card ol{padding-left:22px;margin:0}
+.component-card li{font-size:11px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.component-card li:last-child{border-bottom:0}
+
 .info-panel{max-width:900px;margin:20px auto 0;background:rgba(255,252,246,.62);box-shadow:none}
 .info-panel p{margin:10px 0 0}
 .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:14px 0}
@@ -198,15 +249,38 @@ input::placeholder{color:#9A8B7D}
 .param span{font-size:11px;color:var(--muted)}
 .eval-heading{margin:18px 0 6px;color:var(--coffee);font-size:14px}
 .eval-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-.catalog-result{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
-.catalog-result summary{font-weight:700;cursor:pointer;color:var(--caput)}
-.catalog-result .searchbar{margin-top:14px}
-.catalog-result .track-list{max-height:360px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:22px 16px 44px}.topbar{margin-bottom:34px}.detail-grid{grid-template-columns:1fr}}
-@media(max-width:900px){.result-hero{padding:0}.result-hero .back-button{position:static;transform:none;margin-top:18px}}
-@media(max-width:480px){.wrap{padding-left:13px;padding-right:13px}.panel{padding:17px}.searchbar{flex-direction:column}.searchbar button{width:100%}.result-row{gap:9px}.result-art{width:46px;height:46px}.model-grid{grid-template-columns:1fr}.param{padding:10px 0}.param+.param{border-left:0;border-top:1px solid var(--line)}.hero h1{font-size:42px}}
+
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .wrap{padding:22px 16px 44px}
+  .topbar{margin-bottom:34px}
+  .detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .result-hero{padding:0}
+  .result-hero .back-button{position:static;transform:none;margin-top:18px}
+}
+@media(max-width:760px){
+  .component-rankings{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .panel{padding:17px}
+  .searchbar{flex-direction:column}
+  .searchbar button{width:100%}
+  .recommendation-section summary{padding:14px 12px}
+  .recommendation-list{padding:0 12px}
+  .recommendation-row{gap:8px}
+  .recommendation-top{min-width:48px;font-size:9px}
+  .recommendation-art{width:40px;height:40px}
+  .model-grid{grid-template-columns:1fr}
+  .param{padding:10px 0}
+  .param+.param{border-left:0;border-top:1px solid var(--line)}
+  .hero h1{font-size:42px}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
   <div class="topbar">
@@ -278,77 +352,42 @@ input::placeholder{color:#9A8B7D}
         <span class="count" id="result-count">0 lagu</span>
       </div>
 
-      <div class="recommendation-options hidden" id="recommendation-options">
-        <button type="button" class="recommendation-option active"
-          data-method="fusion" aria-pressed="true">
-          <span class="recommendation-top">TOP 1</span>
-          <strong>Rekomendasi Terbaik</strong>
-          <p>Gabungan pola preferensi umum dan spesifik (GSPRec).</p>
-        </button>
-
-        <button type="button" class="recommendation-option"
-          data-method="low_pass" aria-pressed="false">
-          <span class="recommendation-top">TOP 2</span>
-          <strong>Rekomendasi Populer</strong>
-          <p>Berdasarkan pola preferensi umum (Low-Pass).</p>
-        </button>
-
-        <button type="button" class="recommendation-option"
-          data-method="band_pass" aria-pressed="false">
-          <span class="recommendation-top">TOP 3</span>
-          <strong>Rekomendasi Spesifik</strong>
-          <p>Berdasarkan pola preferensi yang lebih khusus (Band-Pass).</p>
-        </button>
-      </div>
-
       <div class="empty hidden" id="result-empty">Tidak ada kandidat rekomendasi.</div>
-      <ol id="recommendations" class="result-list"></ol>
 
-      <section class="catalog-result" id="result-catalog-section">
-        <details id="result-catalog-details">
-          <summary>Jelajahi Katalog Lagu</summary>
-          <p class="small">Cari lagu dan lihat katalog berdasarkan tingkat popularitasnya.</p>
-
-          <div class="searchbar">
-            <input id="result-catalog-query" type="search" placeholder="Cari judul lagu atau artis..." aria-label="Cari lagu dalam katalog">
-            <button id="result-catalog-search-button" type="button">Search</button>
-          </div>
-
-          <div class="catalog-sort">
-            <label for="result-catalog-sort">Urutkan katalog</label>
-            <select id="result-catalog-sort">
-              <option value="popular">Paling populer</option>
-              <option value="unpopular">Paling tidak populer</option>
-            </select>
-          </div>
-
-          <ul class="track-list" id="result-catalog-list">
-            <li class="empty">Buka katalog untuk memuat daftar lagu.</li>
-          </ul>
+      <div id="recommendation-sections" class="hidden">
+        <details class="recommendation-section primary-section" open>
+          <summary>
+            <div class="rec-heading">
+              <strong>Rekomendasi Terbaik</strong>
+              <span>Gabungan pola preferensi umum dan spesifik (GSPRec).</span>
+            </div>
+            <span class="rec-count" id="fusion-count">0 lagu</span>
+          </summary>
+          <ol class="recommendation-list" id="fusion-recommendations"></ol>
         </details>
-      </section>
 
-      <section class="details hidden" id="component-ranking-section">
-        <h3 style="margin:0 0 5px;color:var(--caput)">Perbandingan ranking setiap filter</h3>
-        <p class="small">Setiap daftar mengurutkan kandidat yang sama berdasarkan skor LP, BP, atau skor gabungan. Lagu yang dipilih sebagai input tidak disertakan.</p>
-        <div class="component-rankings">
-          <div class="component-card">
-            <h3>Low-pass (LP)</h3>
-            <p>Urutan berdasarkan skor LP tertinggi.</p>
-            <ol id="lp-ranking"></ol>
-          </div>
-          <div class="component-card">
-            <h3>Band-pass (BP)</h3>
-            <p>Urutan berdasarkan skor BP tertinggi.</p>
-            <ol id="bp-ranking"></ol>
-          </div>
-          <div class="component-card">
-            <h3>Fusion GSPRec</h3>
-            <p>Urutan berdasarkan skor gabungan.</p>
-            <ol id="fusion-ranking"></ol>
-          </div>
-        </div>
-      </section>
+        <details class="recommendation-section">
+          <summary>
+            <div class="rec-heading">
+              <strong>Rekomendasi Populer</strong>
+              <span>Berdasarkan pola preferensi umum (Low-Pass).</span>
+            </div>
+            <span class="rec-count" id="lp-count">0 lagu</span>
+          </summary>
+          <ol class="recommendation-list" id="lp-recommendations"></ol>
+        </details>
+
+        <details class="recommendation-section">
+          <summary>
+            <div class="rec-heading">
+              <strong>Rekomendasi Spesifik</strong>
+              <span>Berdasarkan pola preferensi yang lebih khusus (Band-Pass).</span>
+            </div>
+            <span class="rec-count" id="bp-count">0 lagu</span>
+          </summary>
+          <ol class="recommendation-list" id="bp-recommendations"></ol>
+        </details>
+      </div>
 
       <div class="details hidden" id="calculation-details">
         <details>
@@ -408,6 +447,30 @@ input::placeholder{color:#9A8B7D}
             </div>
             <p class="small">Lagu input dikeluarkan dari kandidat, kemudian lagu lain diurutkan berdasarkan skor akhir.</p>
           </div>
+
+          <details class="ranking-details">
+            <summary>Perbandingan ranking setiap filter</summary>
+            <div class="ranking-details-content">
+              <p class="small">Perbandingan urutan kandidat yang sama berdasarkan skor Low-Pass, Band-Pass, dan hasil gabungan GSPRec.</p>
+              <div class="component-rankings">
+                <div class="component-card">
+                  <h3>Low-pass (LP)</h3>
+                  <p>Urutan berdasarkan skor LP tertinggi.</p>
+                  <ol id="lp-ranking"></ol>
+                </div>
+                <div class="component-card">
+                  <h3>Band-pass (BP)</h3>
+                  <p>Urutan berdasarkan skor BP tertinggi.</p>
+                  <ol id="bp-ranking"></ol>
+                </div>
+                <div class="component-card">
+                  <h3>Fusion GSPRec</h3>
+                  <p>Urutan berdasarkan skor gabungan.</p>
+                  <ol id="fusion-ranking"></ol>
+                </div>
+              </div>
+            </div>
+          </details>
         </details>
       </div>
     </section>
@@ -484,15 +547,16 @@ input::placeholder{color:#9A8B7D}
 const $ = id => document.getElementById(id);
 const selected = new Map();
 const trackCache = new Map();
+
 let appConfig = null;
 let searchTimer = null;
-let resultCatalogTimer = null;
 let currentRecommendationData = null;
-let currentRecommendationMethod = 'fusion';
 
-const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+
 const fmt = (value, digits=4) => Number(value).toFixed(digits);
-const songLabel = track => track.artist ? `${track.name} — ${track.artist}` : track.name;
 
 async function api(url, options={}) {
   const response = await fetch(url, options);
@@ -506,60 +570,85 @@ function drawLineChart(svg, series, xLabel, yLabel) {
   const plotW=width-left-right, plotH=height-top-bottom;
   const vals=series.flatMap(s=>s.values).filter(Number.isFinite);
   let min=Math.min(0,...vals), max=Math.max(0,...vals);
+
   if (Math.abs(max-min)<1e-12) { min=-1; max=1; }
-  const pad=(max-min)*0.08; min-=pad; max+=pad;
+
+  const pad=(max-min)*0.08;
+  min-=pad;
+  max+=pad;
+
   const y=v=>top+(max-v)/(max-min)*plotH;
   const x=i=>left+(series[0].values.length<=1?0:i/(series[0].values.length-1))*plotW;
+
   let markup='';
+
   [0,0.25,0.5,0.75,1].forEach(t=>{
     const yy=top+t*plotH;
     const v=max-t*(max-min);
     markup+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#E8DED1"/>`;
     markup+=`<text x="${left-7}" y="${yy+3}" text-anchor="end" class="axis-label">${v.toFixed(2)}</text>`;
   });
+
   const zeroY=y(0);
   markup+=`<line x1="${left}" y1="${zeroY}" x2="${width-right}" y2="${zeroY}" stroke="#B9A58F" stroke-dasharray="3 3"/>`;
+
   series.forEach(s=>{
     const points=s.values.map((v,i)=>`${x(i).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
     markup+=`<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   });
+
   markup+=`<line x1="${left}" y1="${top+plotH}" x2="${width-right}" y2="${top+plotH}" stroke="#B9A58F"/>`;
   markup+=`<text x="${left}" y="${height-6}" class="axis-label">1</text><text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">${series[0].values.length}</text>`;
   markup+=`<text x="${width/2}" y="${height-2}" text-anchor="middle" class="axis-label">${esc(xLabel)}</text>`;
   markup+=`<text x="11" y="${height/2}" transform="rotate(-90 11 ${height/2})" text-anchor="middle" class="axis-label">${esc(yLabel)}</text>`;
+
   svg.innerHTML=markup;
 }
 
 function drawFilterChart() {
   if (!appConfig) return;
-  const svg=$('filter-chart'), width=560,height=190,left=42,right=14,top=14,bottom=30;
+
+  const svg=$('filter-chart');
+  const width=560,height=190,left=42,right=14,top=14,bottom=30;
   const plotW=width-left-right, plotH=height-top-bottom;
   const {c,w}=appConfig.best;
+
   const response=[];
-  for(let i=0;i<=100;i++) response.push(Math.exp(-(((i/100)-c)**2)/w));
+  for(let i=0;i<=100;i++) {
+    response.push(Math.exp(-(((i/100)-c)**2)/w));
+  }
+
   const pts=response.map((v,i)=>`${left+i/100*plotW},${top+(1-v)*plotH}`).join(' ');
   let content='';
+
   [0,0.5,1].forEach(v=>{
     const yy=top+(1-v)*plotH;
     content+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#E8DED1"/>`;
     content+=`<text x="${left-8}" y="${yy+3}" text-anchor="end" class="axis-label">${v.toFixed(1)}</text>`;
   });
+
   content+=`<polyline points="${pts}" fill="none" stroke="#6F4D38" stroke-width="2.8" stroke-linejoin="round"/>`;
   content+=`<line x1="${left}" y1="${top+plotH}" x2="${width-right}" y2="${top+plotH}" stroke="#B9A58F"/>`;
   content+=`<text x="${left}" y="${height-6}" class="axis-label">0.0</text><text x="${width-right}" y="${height-6}" text-anchor="end" class="axis-label">1.0</text>`;
   content+=`<text x="${width/2}" y="${height-2}" text-anchor="middle" class="axis-label">Eigenvalue ternormalisasi</text>`;
   content+=`<text x="11" y="${height/2}" transform="rotate(-90 11 ${height/2})" text-anchor="middle" class="axis-label">Respons</text>`;
+
   svg.innerHTML=content;
+
   $('spectrum-range').textContent=`Rentang eigenvalue tersimpan: ${fmt(appConfig.lambda_min_retained,6)} sampai ${fmt(appConfig.lambda_max_retained,6)}; jumlah eigenpair: ${appConfig.model.eigenpairs}.`;
 }
 
 async function searchTracks() {
   const q=$('query').value;
+
   try {
     const tracks=await api(`/api/tracks?q=${encodeURIComponent(q)}&limit=20&sort=popular`);
+
     if (!Array.isArray(tracks)) throw new Error('Respons katalog tidak berbentuk daftar lagu.');
+
     trackCache.clear();
     tracks.forEach(track=>trackCache.set(String(track.id),track));
+
     $('search-results').innerHTML=tracks.length ? tracks.map(track=>`
       <li>
         <div class="track-art">♫</div>
@@ -568,183 +657,151 @@ async function searchTracks() {
           <span>${esc(track.artist || `ID ${track.id}`)} · ${Number(track.listeners || 0).toLocaleString('id-ID')} pendengar</span>
         </div>
         <button type="button" class="add" data-track="${esc(track.id)}" aria-label="Tambahkan ${esc(track.name)}" ${selected.has(Number(track.id))?'disabled':''}>+</button>
-      </li>`).join('') : '<li class="empty">Tidak ada lagu yang cocok.</li>';
-  } catch(error) {
-    $('search-results').innerHTML=`<li class="empty">Gagal memuat katalog: ${esc(error.message)}</li>`;
-  }
-}
-
-async function searchResultCatalog() {
-  const q=$('result-catalog-query').value;
-  const sort=$('result-catalog-sort').value;
-
-  try {
-    const tracks=await api(`/api/tracks?q=${encodeURIComponent(q)}&limit=20&sort=${sort}`);
-    if (!Array.isArray(tracks)) throw new Error('Respons katalog tidak berbentuk daftar lagu.');
-
-    $('result-catalog-list').innerHTML=tracks.length ? tracks.map(track=>`
-      <li>
-        <div class="track-art">♫</div>
-        <div class="track-info">
-          <strong>${esc(track.name)}</strong>
-          <span>${esc(track.artist || `ID ${track.id}`)} · ${Number(track.listeners || 0).toLocaleString('id-ID')} pendengar</span>
-        </div>
       </li>
     `).join('') : '<li class="empty">Tidak ada lagu yang cocok.</li>';
 
   } catch(error) {
-    $('result-catalog-list').innerHTML=`<li class="empty">Gagal memuat katalog: ${esc(error.message)}</li>`;
+    $('search-results').innerHTML=`<li class="empty">Gagal memuat katalog: ${esc(error.message)}</li>`;
   }
 }
 
 $('search-results').addEventListener('click',event=>{
   const button=event.target.closest('button[data-track]');
   if(!button || button.disabled) return;
+
   const track=trackCache.get(button.dataset.track);
   if(!track) return;
+
   const id=Number(track.id);
   if(!Number.isFinite(id)) return;
+
   selected.set(id,track);
   renderSelected();
   searchTracks();
 });
 
 function renderSelected() {
-  $('selected-tracks').innerHTML=[...selected.values()].map(track=>
-    `<li>
+  $('selected-tracks').innerHTML=[...selected.values()].map(track=>`
+    <li>
       <div class="track-art">♫</div>
       <div class="track-info">
         <strong>${esc(track.name)}</strong>
         <span>${esc(track.artist || `ID ${track.id}`)}</span>
       </div>
       <button class="remove" data-remove="${track.id}" aria-label="Hapus ${esc(track.name)}">−</button>
-    </li>`
-  ).join('');
+    </li>
+  `).join('');
 
   $('selected-empty').classList.toggle('hidden',selected.size>0);
   $('selected-count').textContent=`${selected.size} lagu`;
 
-  $('selected-tracks').querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>{
-    selected.delete(Number(button.dataset.remove));
-    renderSelected();
-    searchTracks();
-  }));
+  $('selected-tracks').querySelectorAll('[data-remove]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      selected.delete(Number(button.dataset.remove));
+      renderSelected();
+      searchTracks();
+    });
+  });
 
   $('recommend').disabled=selected.size===0;
 }
 
+function renderRecommendationList(elementId, countId, items) {
+  const list=$(elementId);
+  const count=$(countId);
+  const songs=items || [];
+
+  count.textContent=`${songs.length} lagu`;
+
+  if(!songs.length) {
+    list.innerHTML='<li class="empty">Tidak ada kandidat rekomendasi.</li>';
+    return;
+  }
+
+  const scores=songs.map(item=>Number(item.score)||0);
+  const min=Math.min(...scores);
+  const max=Math.max(...scores);
+
+  list.innerHTML=songs.map((item,index)=>{
+    const score=Number(item.score)||0;
+    const width=max===min?100:Math.max(3,(score-min)/(max-min)*100);
+    const rank=Number(item.rank)||index+1;
+
+    return `
+      <li class="recommendation-row">
+        <span class="recommendation-top">TOP ${rank}</span>
+        <div class="recommendation-art">♫</div>
+        <div class="recommendation-name">
+          <strong>${esc(item.name)}</strong>
+          <span>${esc(item.artist || '')}</span>
+          <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
+        </div>
+        <span class="recommendation-score">${fmt(score,4)}</span>
+      </li>
+    `;
+  }).join('');
+}
+
 function renderRecommendations(data) {
-  currentRecommendationData = data;
-  currentRecommendationMethod = 'fusion';
+  currentRecommendationData=data;
 
-  const fusionItems = data.rankings?.fusion?.length
-    ? data.rankings.fusion
-    : (data.items || []);
+  const rankings=data.rankings || {};
+  const fusion=rankings.fusion?.length ? rankings.fusion : (data.items || []);
+  const lowPass=rankings.low_pass || [];
+  const bandPass=rankings.band_pass || [];
 
-  if (!fusionItems.length) {
+  if(!fusion.length && !lowPass.length && !bandPass.length) {
     $('result-empty').classList.remove('hidden');
-    $('result-empty').textContent = 'Tidak ada kandidat rekomendasi.';
-    $('recommendations').innerHTML = '';
-    $('recommendation-options').classList.add('hidden');
+    $('result-empty').textContent='Tidak ada kandidat rekomendasi.';
+    $('recommendation-sections').classList.add('hidden');
     $('calculation-details').classList.add('hidden');
-    $('component-ranking-section').classList.add('hidden');
     return;
   }
 
   $('result-empty').classList.add('hidden');
-  $('recommendation-options').classList.remove('hidden');
+  $('recommendation-sections').classList.remove('hidden');
 
-  const playlistName = $('playlist-name').value.trim();
-  $('result-heading').textContent = playlistName
+  renderRecommendationList('fusion-recommendations','fusion-count',fusion);
+  renderRecommendationList('lp-recommendations','lp-count',lowPass);
+  renderRecommendationList('bp-recommendations','bp-count',bandPass);
+
+  $('result-count').textContent=`${fusion.length} lagu`;
+
+  const playlistName=$('playlist-name').value.trim();
+  $('result-heading').textContent=playlistName
     ? `Made for ${playlistName}`
     : 'Your recommendations';
 
-  renderSelectedRecommendation();
+  $('result-subtitle').textContent=`Berdasarkan ${selected.size} lagu pilihanmu.`;
 
   $('selection-view').classList.add('hidden');
   $('results-view').classList.remove('hidden');
 
-  renderComponentRankings(data.rankings || {});
-  $('component-ranking-section').classList.remove('hidden');
+  renderComponentRankings(rankings);
 
-  renderCalculation(data.calculation);
-  $('calculation-details').classList.remove('hidden');
+  if(data.calculation) {
+    renderCalculation(data.calculation);
+    $('calculation-details').classList.remove('hidden');
+  } else {
+    $('calculation-details').classList.add('hidden');
+  }
 
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function renderSelectedRecommendation() {
-  if (!currentRecommendationData) return;
-
-  const rankings = currentRecommendationData.rankings || {};
-
-  const methods = {
-    fusion: {
-      items: rankings.fusion?.length
-        ? rankings.fusion
-        : (currentRecommendationData.items || []),
-      description: 'Gabungan pola preferensi umum dan spesifik (GSPRec).'
-    },
-    low_pass: {
-      items: rankings.low_pass || [],
-      description: 'Berdasarkan pola preferensi umum (Low-Pass).'
-    },
-    band_pass: {
-      items: rankings.band_pass || [],
-      description: 'Berdasarkan pola preferensi yang lebih khusus (Band-Pass).'
-    }
-  };
-
-  const current = methods[currentRecommendationMethod];
-  const items = current.items;
-
-  document.querySelectorAll('.recommendation-option').forEach(button => {
-    const active = button.dataset.method === currentRecommendationMethod;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-
-  $('result-subtitle').textContent = current.description;
-  $('result-count').textContent = `${items.length} lagu`;
-  $('result-empty').classList.toggle('hidden', items.length > 0);
-
-  if (!items.length) {
-    $('recommendations').innerHTML = '';
-    $('result-empty').textContent = 'Tidak ada kandidat rekomendasi untuk metode ini.';
-    return;
-  }
-
-  const scores = items.map(item => Number(item.score) || 0);
-  const min = Math.min(...scores);
-  const max = Math.max(...scores);
-
-  $('recommendations').innerHTML = items.map((item, index) => {
-    const score = Number(item.score) || 0;
-    const width = max === min ? 100 : Math.max(3, (score - min) / (max - min) * 100);
-
-    return `<li class="result-row">
-      <span class="rank">${String(item.rank ?? index + 1).padStart(2, '0')}</span>
-      <div class="result-art">♫</div>
-      <div class="result-name">
-        <strong>${esc(item.name)}</strong>
-        <span class="small">${esc(item.artist || '')}</span>
-        <div class="bar-bg"><div class="bar" style="width:${width}%"></div></div>
-      </div>
-      <span class="score">${fmt(score, 4)}</span>
-    </li>`;
-  }).join('');
-}
-
 function renderComponentRankings(rankings) {
-  const renderList = (elementId, items) => {
-    $(elementId).innerHTML = (items || []).map(item =>
-      `<li>${esc(item.name)}<span>${esc(item.artist || `ID ${item.id}`)} · skor ${fmt(item.score, 5)}</span></li>`
-    ).join('') || '<li>Tidak ada kandidat.</li>';
+  const renderList=(elementId,items)=>{
+    $(elementId).innerHTML=(items||[]).map(item=>`
+      <li>
+        ${esc(item.name)}
+        <span>${esc(item.artist || `ID ${item.id}`)} · skor ${fmt(item.score,5)}</span>
+      </li>
+    `).join('') || '<li>Tidak ada kandidat.</li>';
   };
 
-  renderList('lp-ranking', rankings.low_pass);
-  renderList('bp-ranking', rankings.band_pass);
-  renderList('fusion-ranking', rankings.fusion);
+  renderList('lp-ranking',rankings.low_pass);
+  renderList('bp-ranking',rankings.band_pass);
+  renderList('fusion-ranking',rankings.fusion);
 }
 
 function renderCalculation(calc) {
@@ -757,81 +814,87 @@ function renderCalculation(calc) {
     {values:calc.spectrum.coefficients_after_filter,color:'#632024'}
   ],'Indeks eigenpair','Koefisien');
 
-  $('similar-users').innerHTML=calc.low_pass.similar_users.map(user=>
-    `<div class="similar-user"><span>${esc(user.label)}</span><b>${fmt(user.similarity_score,6)}</b></div>`
-  ).join('');
+  $('similar-users').innerHTML=calc.low_pass.similar_users.map(user=>`
+    <div class="similar-user">
+      <span>${esc(user.label)}</span>
+      <b>${fmt(user.similarity_score,6)}</b>
+    </div>
+  `).join('');
 
   const tbody=$('score-table').querySelector('tbody');
-  tbody.innerHTML=calc.fusion.items.map(item=>
-    `<tr>
+
+  tbody.innerHTML=calc.fusion.items.map(item=>`
+    <tr>
       <td>${item.rank}</td>
       <td>${esc(item.name)}<div class="small">${esc(item.artist)}</div></td>
       <td>${fmt(item.bp_score,6)}</td>
       <td>${fmt(item.lp_score,6)}</td>
       <td><b>${fmt(item.final_score,6)}</b></td>
-    </tr>`
-  ).join('');
+    </tr>
+  `).join('');
 }
 
 function renderEvaluation() {
-  const metrics = Array.isArray(appConfig?.metrics) ? appConfig.metrics : [];
-  const ablations = Array.isArray(appConfig?.ablation_metrics) ? appConfig.ablation_metrics : [];
-  const gsprec = metrics.find(row => row.Method === 'GSPRec');
+  const metrics=Array.isArray(appConfig?.metrics)?appConfig.metrics:[];
+  const ablations=Array.isArray(appConfig?.ablation_metrics)?appConfig.ablation_metrics:[];
+  const gsprec=metrics.find(row=>row.Method==='GSPRec');
 
-  const formatMetric = value => {
-    if (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))) return '—';
+  const formatMetric=value=>{
+    if(value===null || value===undefined || value==='' || !Number.isFinite(Number(value))) return '—';
     return Number(value).toFixed(5);
   };
 
-  const testUsers = appConfig.evaluation?.test_users ?? gsprec?.['Evaluated Users'];
-  const testTargets = appConfig.evaluation?.test_target_pairs;
+  const testUsers=appConfig.evaluation?.test_users ?? gsprec?.['Evaluated Users'];
+  const testTargets=appConfig.evaluation?.test_target_pairs;
 
-  $('evaluation-status').textContent = metrics.length
-    ? `Hasil evaluasi offline pada test set: ${testUsers ?? '—'} pengguna dan ${testTargets !== undefined ? Number(testTargets).toLocaleString('id-ID') : '—'} target interaksi.`
+  $('evaluation-status').textContent=metrics.length
+    ? `Hasil evaluasi offline pada test set: ${testUsers ?? '—'} pengguna dan ${testTargets!==undefined?Number(testTargets).toLocaleString('id-ID'):'—'} target interaksi.`
     : 'Data metrik evaluasi tidak tersedia di konfigurasi model.';
 
-  $('metric-ndcg').textContent = gsprec ? formatMetric(gsprec['NDCG@10']) : '—';
-  $('metric-mrr').textContent = gsprec ? formatMetric(gsprec['MRR@10']) : '—';
+  $('metric-ndcg').textContent=gsprec?formatMetric(gsprec['NDCG@10']):'—';
+  $('metric-mrr').textContent=gsprec?formatMetric(gsprec['MRR@10']):'—';
 
-  $('metrics-table-body').innerHTML = metrics.length
-    ? metrics.map(row => `
-        <tr>
-          <td>${esc(row.Method)}</td>
-          <td>${formatMetric(row['NDCG@5'])}</td>
-          <td><b>${formatMetric(row['NDCG@10'])}</b></td>
-          <td>${formatMetric(row['NDCG@20'])}</td>
-          <td>${formatMetric(row['MRR@5'])}</td>
-          <td><b>${formatMetric(row['MRR@10'])}</b></td>
-          <td>${formatMetric(row['MRR@20'])}</td>
-          <td>${formatMetric(row['Evaluated Users'])}</td>
-        </tr>`).join('')
+  $('metrics-table-body').innerHTML=metrics.length
+    ? metrics.map(row=>`
+      <tr>
+        <td>${esc(row.Method)}</td>
+        <td>${formatMetric(row['NDCG@5'])}</td>
+        <td><b>${formatMetric(row['NDCG@10'])}</b></td>
+        <td>${formatMetric(row['NDCG@20'])}</td>
+        <td>${formatMetric(row['MRR@5'])}</td>
+        <td><b>${formatMetric(row['MRR@10'])}</b></td>
+        <td>${formatMetric(row['MRR@20'])}</td>
+        <td>${formatMetric(row['Evaluated Users'])}</td>
+      </tr>
+    `).join('')
     : '<tr><td colspan="8">Data tidak tersedia.</td></tr>';
 
-  const ablationInfo = [
-    { key: 'GSPRec-NB', label: 'GSPRec-NB', description: 'Tanpa Band-Pass (LP-only)' },
-    { key: 'GSPRec-NL', label: 'GSPRec-NL', description: 'Tanpa Low-Pass (BP-only)' },
-    { key: 'GSPRec', label: 'GSPRec', description: 'Model lengkap' },
-    { key: 'GSPRec-NS', label: 'GSPRec-NS', description: 'Tanpa item-item graph' },
-    { key: 'GSPRec-SE', label: 'GSPRec-SE', description: 'Menggunakan direct edges tanpa multi-hop diffusion' }
+  const ablationInfo=[
+    {key:'GSPRec-NB',label:'GSPRec-NB',description:'Tanpa Band-Pass (LP-only)'},
+    {key:'GSPRec-NL',label:'GSPRec-NL',description:'Tanpa Low-Pass (BP-only)'},
+    {key:'GSPRec',label:'GSPRec',description:'Model lengkap'},
+    {key:'GSPRec-NS',label:'GSPRec-NS',description:'Tanpa item-item graph'},
+    {key:'GSPRec-SE',label:'GSPRec-SE',description:'Menggunakan direct edges tanpa multi-hop diffusion'}
   ];
 
-  const getAblationInfo = method => {
-    const name = String(method || '').trim();
-    return ablationInfo.find(item => name === item.key || name.startsWith(item.key + ' ') || name.startsWith(item.key + ' ('));
+  const getAblationInfo=method=>{
+    const name=String(method||'').trim();
+    return ablationInfo.find(item=>name===item.key || name.startsWith(item.key+' ') || name.startsWith(item.key+' ('));
   };
 
-  $('ablation-table-body').innerHTML = ablations.length
-    ? ablations.map(row => {
-        const info = getAblationInfo(row.Method);
-        return `
+  $('ablation-table-body').innerHTML=ablations.length
+    ? ablations.map(row=>{
+      const info=getAblationInfo(row.Method);
+      return `
         <tr>
-          <td>${esc(info ? info.label : row.Method)}</td>
-          <td>${esc(info ? info.description : '—')}</td>
+          <td>${esc(info?info.label:row.Method)}</td>
+          <td>${esc(info?info.description:'—')}</td>
           <td><b>${formatMetric(row['NDCG@10'])}</b></td>
           <td><b>${formatMetric(row['MRR@10'])}</b></td>
           <td>${formatMetric(row['Evaluated Users'])}</td>
-        </tr>`;
-      }).join('')
+        </tr>
+      `;
+    }).join('')
     : '<tr><td colspan="5">Data ablation tidak tersedia.</td></tr>';
 }
 
@@ -846,7 +909,10 @@ async function getRecommendations() {
     const data=await api('/api/recommend',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({track_ids:[...selected.keys()],k:Number($('topn').value)})
+      body:JSON.stringify({
+        track_ids:[...selected.keys()],
+        k:Number($('topn').value)
+      })
     });
 
     renderRecommendations(data);
@@ -857,9 +923,8 @@ async function getRecommendations() {
   } catch(error) {
     $('selection-view').classList.remove('hidden');
     alert(`Rekomendasi gagal dibuat: ${error.message}`);
-    $('recommendations').innerHTML='';
+    $('recommendation-sections').classList.add('hidden');
     $('calculation-details').classList.add('hidden');
-    $('component-ranking-section').classList.add('hidden');
   } finally {
     button.disabled=selected.size===0;
     button.textContent='Get recommendations';
@@ -895,30 +960,6 @@ $('search-button').addEventListener('click',searchTracks);
 
 $('query').addEventListener('keydown',event=>{
   if(event.key==='Enter')searchTracks();
-});
-
-$('result-catalog-query').addEventListener('input',()=>{
-  clearTimeout(resultCatalogTimer);
-  resultCatalogTimer=setTimeout(searchResultCatalog,220);
-});
-
-$('result-catalog-sort').addEventListener('change',searchResultCatalog);
-$('result-catalog-search-button').addEventListener('click',searchResultCatalog);
-
-$('result-catalog-query').addEventListener('keydown',event=>{
-  if(event.key==='Enter')searchResultCatalog();
-});
-
-$('result-catalog-details').addEventListener('toggle',event=>{
-  if(event.target.open)searchResultCatalog();
-});
-
-$('recommendation-options').addEventListener('click', event => {
-  const button = event.target.closest('.recommendation-option');
-  if (!button || !currentRecommendationData) return;
-
-  currentRecommendationMethod = button.dataset.method;
-  renderSelectedRecommendation();
 });
 
 $('back-to-selection').addEventListener('click',()=>{
